@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env*
+*.tmp
+new_signals.json
+performance.json
+quotes*.csv
