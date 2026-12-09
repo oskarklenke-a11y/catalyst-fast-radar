@@ -1,0 +1,61 @@
+{
+  "threshold": 62,
+  "max_age_hours": 36,
+  "companies": {
+    "NVDA": {
+      "cik": "1045810",
+      "aliases": [
+        "NVIDIA"
+      ],
+      "award_names": [
+        "NVIDIA CORPORATION"
+      ],
+      "market_cap_usd": null
+    },
+    "LMT": {
+      "cik": "936468",
+      "aliases": [
+        "Lockheed Martin"
+      ],
+      "award_names": [
+        "LOCKHEED MARTIN CORPORATION"
+      ],
+      "market_cap_usd": null
+    },
+    "RTX": {
+      "cik": "101829",
+      "aliases": [
+        "RTX Corporation",
+        "Raytheon"
+      ],
+      "award_names": [
+        "RTX CORPORATION",
+        "RAYTHEON COMPANY"
+      ],
+      "market_cap_usd": null
+    },
+    "MRNA": {
+      "cik": "1682852",
+      "aliases": [
+        "Moderna"
+      ],
+      "award_names": [
+        "MODERNA US, INC."
+      ],
+      "market_cap_usd": null
+    }
+  },
+  "feeds": [
+    {
+      "id": "nvidia-ir",
+      "source": "IR",
+      "ticker": "NVDA",
+      "url": "https://nvidianews.nvidia.com/cats/press_release.xml"
+    },
+    {
+      "id": "globenewswire",
+      "source": "Newswire",
+      "url": "https://www.globenewswire.com/RssFeed/subjectcode/72-Press%20Releases/feedTitle/GlobeNewswire%20-%20Press%20Releases"
+    }
+  ]
+}
