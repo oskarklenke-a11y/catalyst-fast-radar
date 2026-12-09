@@ -1,9 +1,15 @@
 {
-  "seen": {},
+  "seen": {
+    "554a3203f7aaae478d580c22d3219bcdb553fa7fa1f4c1bf0de3e62c3f9425e2": "2026-12-09T21:28:25.705951+00:00"
+  },
   "correlations": {},
   "initialized": [
     "nvidia-ir",
-    "USAspending"
+    "USAspending",
+    "SEC_8-K",
+    "SEC_6-K",
+    "SEC_4",
+    "businesswire-tech"
   ],
   "signals": [],
   "awards_checked": "2026-12-09"
