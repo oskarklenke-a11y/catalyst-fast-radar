@@ -30,6 +30,12 @@ Der Probe-Modus ruft die Quellen ab und meldet verarbeitete Einträge sowie Fehl
 
 Im normalen Betrieb sendet der Radar ausschließlich neue Signale oberhalb der Schwelle. Die Nachricht enthält Ticker, Ereignisart, Score, Einstufung und den Link zum GitHub-Lauf. Ohne Discord-Secret kann die bestehende Telegram-Anbindung über `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` verwendet werden. Bei einem Versandfehler bleibt der Treffer im GitHub-Bericht gespeichert und der Schritt meldet den Fehler.
 
+## Sofortanalyse in ChatGPT
+
+Nach einem erfolgreichen Radar-Checkpoint aktualisiert der Workflow bei neuen Treffern den Entwurfs-Pull-Request [Fast Radar signal handoff](https://github.com/oskarklenke-a11y/catalyst-fast-radar/pull/1). Die Übergabedatei enthält nur gehashte Ereignis-IDs und den Git-Stand der zugehörigen Signale. Lass den Entwurf geöffnet und führe ihn nicht mit dem Standardbranch zusammen. Der Radar verwendet für die Übertragung das GitHub-Workflow-Token.
+
+Die separate ChatGPT-Aufgabe für diesen Pull Request verwendet dessen Commit-Updates, um die Originalquellen der Kandidaten zu prüfen und eine eigene vertiefte Bewertung zu senden. GitHub und ChatGPT können Ereignisse verzögern oder bündeln. Mit **Actions → Fast Radar → Run workflow → Übergabe an ChatGPT ohne Marktsignal testen** prüfst du den Transport mit einer gekennzeichneten Testnachricht. Die Einstellung löst keinen Markt-Scan und keinen Discord-Test aus. Der reguläre stündliche Screener bleibt unabhängig davon aktiv.
+
 ## Quellen und Abdeckung
 
 | Quelle | Verarbeitung |
