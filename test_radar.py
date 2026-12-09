@@ -1,0 +1,158 @@
+import datetime as dt
+import json
+import unittest
+from decimal import Decimal
+from pathlib import Path
+from unittest.mock import patch
+
+from paper import simulate
+from radar import assess, classify, scan, ticker_for
+from sources import Client, Event, SourceError, UTC, feed_events, insider_purchase, load_awards
+
+NOW = dt.datetime(2026, 12, 9, 12, tzinfo=UTC)
+CONFIG = json.loads(Path(__file__).with_name("config.json").read_text(encoding="utf-8"))
+URL = "https://example.com/nvda/example"
+
+
+class Fake:
+    def __init__(self, data):
+        self.data = data
+
+    def get(self, url, body=None, max_bytes=None):
+        data = self.data[url]
+        if isinstance(data, Exception):
+            raise data
+        return data
+
+
+def rss(title):
+    return f"""<rss><channel><item><title>{title}</title><link>{URL}</link>
+    <pubDate>Wed, 09 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>""".encode()
+
+
+class RadarTest(unittest.TestCase):
+    def event(self, title="", source="IR", amount=0, kind=""):
+        return Event(source, 22, "test-1", title, "", URL, NOW, "NVDA", amount, kind)
+
+    def test_atom_and_item_codes_from_original(self):
+        xml = b'''<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>test-1</id>
+        <title>8-K Test Company</title><link href="https://www.sec.gov/Archives/test"/>
+        <updated>2026-12-09T12:00:00Z</updated><summary>Item 1.01 and Item 3.01</summary>
+        </entry></feed>'''
+        entry, = feed_events(xml, "SEC", 22)
+        self.assertEqual(len(classify({"summary": entry.description})), 2)
+        self.assertEqual(assess(entry, {}, NOW)["status"], "Risikowarnung")
+
+    def test_no_signal(self):
+        self.assertEqual(classify({"summary": "Item 9.01 only"}), [])
+
+    def test_bad_feed(self):
+        for body in (b"<html/>", b"<!DOCTYPE rss><rss/>"):
+            with self.assertRaises(ValueError):
+                list(feed_events(body, "IR", 22))
+
+    def test_event_classes(self):
+        for title, category in [
+            ("NVIDIA signs definitive merger agreement", "merger"),
+            ("NVIDIA awarded government contract", "award"),
+            ("FDA approves treatment", "fda_approval"),
+            ("NVIDIA enters strategic partnership", "partnership"),
+            ("NVIDIA secures new financing", "financing"),
+            ("NVIDIA announces restructuring plan", "restructuring"),
+            ("Trial meets its primary endpoint", "clinical"),
+            ("NVIDIA announces public offering", "dilution"),
+            ("NVIDIA files for chapter 11", "insolvency"),
+        ]:
+            with self.subTest(category=category):
+                found = assess(self.event(title), {}, NOW)
+                self.assertEqual(found["category"], category)
+                self.assertTrue(0 <= found["score"] <= 100)
+
+    def test_score_explanation(self):
+        event = self.event(amount=50_000_000, kind="award", source="USAspending")
+        found = assess(event, {"market_cap_usd": 1_000_000_000}, NOW)
+        self.assertEqual(found["amount_to_market_cap"], 0.05)
+        self.assertEqual(found["components"]["materiality"], 15)
+        self.assertEqual(found["status"], "Frühindikator")
+        self.assertIsNone(assess(event, {}, NOW)["amount_to_market_cap"])
+
+    def test_negation_and_stale_news(self):
+        self.assertIsNone(assess(self.event("Positive phase 3 trial failed to meet primary endpoint"), {}, NOW))
+        event = self.event("NVIDIA previously announced definitive merger agreement")
+        assessment = assess(event, {}, NOW + dt.timedelta(hours=24))
+        self.assertEqual(assessment["priced_in"], "hoch")
+        self.assertEqual(assessment["status"], "Frühindikator")
+        self.assertLess(assessment["score"], 75)
+
+    def test_ambiguous_company(self):
+        event = self.event("NVIDIA and Moderna partnership", "Newswire")
+        event.ticker = ""
+        self.assertEqual(ticker_for(event, CONFIG["companies"]), "")
+
+    def test_baseline_dedup_and_partial_failure(self):
+        config = {**CONFIG, "feeds": [{"id": "test", "source": "IR", "ticker": "NVDA", "url": URL}]}
+        fake = Fake({URL: rss("NVIDIA announces strategic partnership")})
+        state = {}
+        with patch("radar.FEEDS", {}), patch("radar.load_awards", side_effect=SourceError("HTTP 429")):
+            signals, errors = scan(fake, config, state, NOW)
+            self.assertEqual(signals, [])
+            self.assertEqual(errors, ["USAspending"])
+            self.assertEqual(len(state["seen"]), 1)
+            state["seen"].clear()
+            first, _ = scan(fake, config, state, NOW)
+            second, _ = scan(fake, config, state, NOW)
+        self.assertEqual(len(first), 1)
+        self.assertEqual(second, [])
+        self.assertNotIn("title", first[0])
+        self.assertNotIn("url", first[0])
+
+    def test_sec_requires_contact(self):
+        with patch.dict("os.environ", {"SEC_USER_AGENT": ""}):
+            with self.assertRaisesRegex(SourceError, "SEC_USER_AGENT"):
+                Client().get("https://www.sec.gov/test")
+
+    def test_form4_requires_purchase_code_and_acquisition(self):
+        event = self.event(source="SEC", kind="4")
+        event.url = "https://www.sec.gov/Archives/index.htm"
+        xml_url = "https://www.sec.gov/Archives/ownership.xml"
+        xml = b"""<ownershipDocument><issuer><issuerTradingSymbol>NVDA</issuerTradingSymbol></issuer>
+        <nonDerivativeTable><nonDerivativeTransaction>
+        <transactionCoding><transactionCode>P</transactionCode></transactionCoding>
+        <transactionAmounts><transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+        </nonDerivativeTransaction></nonDerivativeTable></ownershipDocument>"""
+        fake = Fake({event.url: b'<a href="ownership.xml">file</a>', xml_url: xml})
+        self.assertTrue(insider_purchase(fake, event))
+        self.assertEqual(event.kind, "purchase")
+        self.assertEqual(assess(event, {}, NOW)["category"], "insider_purchase")
+        fake.data[xml_url] = xml.replace(b"<value>A", b"<value>D")
+        self.assertFalse(insider_purchase(fake, event))
+
+    def test_award_recipient_mapping(self):
+        sample = {"results": [
+            {"Recipient Name": "LOCKHEED MARTIN CORPORATION", "generated_internal_id": "award",
+             "Start Date": "2026-12-09", "Award Amount": 99_000_000},
+            {"Recipient Name": "Person Example", "generated_internal_id": "private",
+             "Start Date": "2026-12-09", "Award Amount": 99_000_000},
+        ]}
+        from sources import AWARDS
+        event, = load_awards(Fake({AWARDS: json.dumps(sample).encode()}), NOW, CONFIG["companies"])
+        self.assertEqual(event.ticker, "LMT")
+
+    def test_paper_fills_and_costs(self):
+        signal = {"id": "s1", "ticker": "NVDA", "status": "Bestätigter Katalysator", "detected_utc": NOW.isoformat()}
+        def quote(hours, bid, ask):
+            return (NOW + dt.timedelta(hours=hours), Decimal(bid), Decimal(ask), "https://example.com/quote")
+        tape = {"NVDA": [quote(0, 1, 2), quote(1, 98, 100), quote(25, 110, 115)]}
+        result = simulate([signal], tape, NOW + dt.timedelta(hours=2))
+        self.assertEqual(result["trades"][0]["status"], "waiting_for_exit_quote")
+        result = simulate([signal], tape, NOW + dt.timedelta(hours=25))
+        trade, = result["trades"]
+        self.assertEqual(trade["shares"], 9)
+        self.assertEqual(trade["entry_fill"], "100.0500")
+        self.assertEqual(trade["exit_fill"], "109.9450")
+        self.assertEqual(trade["net_pnl_usd"], "87.06")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
