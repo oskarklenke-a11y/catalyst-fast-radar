@@ -180,17 +180,51 @@ def scan(client, config, state, now, probe=False):
     return results, errors
 
 
+def signal_line(signal):
+    return f"{signal['ticker']} | {signal['category']} | {signal['score']} | {signal['status']}"
+
+
+def notify_discord(client, webhook, lines):
+    if not re.fullmatch(r"https://discord\.com/api/(?:v\d+/)?webhooks/\d+/[A-Za-z0-9_-]+", webhook):
+        print("Discord: DISCORD_WEBHOOK_URL fehlt oder ist ungültig")
+        return False
+
+    title = "**Catalyst Fast Radar**"
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    if repository and run_id:
+        title += f" · [GitHub-Lauf](https://github.com/{repository}/actions/runs/{run_id})"
+    for start in range(0, len(lines), 15):
+        body = "\n".join([title, *(line[:115] for line in lines[start:start + 15])])
+        try:
+            result = json.loads(client.get(webhook + "?wait=true", {
+                "content": body,
+                "allowed_mentions": {"parse": []},
+            }))
+            if not isinstance(result, dict) or not result.get("id"):
+                raise SourceError("delivery unconfirmed")
+        except (SourceError, ValueError):
+            print("Discord: Zustellung fehlgeschlagen")
+            return False
+    print("Discord: Zustellung bestätigt")
+    return True
+
+
 def notify(client, signals):
+    if not signals:
+        return True
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook:
+        return notify_discord(client, webhook, [signal_line(signal) for signal in signals])
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat or not signals:
+    if not token or not chat:
         return True
     if not re.fullmatch(r"\d+:[A-Za-z0-9_-]+", token) or not re.fullmatch(r"-?\d+", chat):
         print("Telegram: invalid configuration")
         return False
     for start in range(0, len(signals), 25):
-        lines = [f"{s['ticker']} | {s['category']} | {s['score']} | {s['status']}"
-                 for s in signals[start:start + 25]]
+        lines = [signal_line(signal) for signal in signals[start:start + 25]]
         try:
             result = json.loads(client.get(f"https://api.telegram.org/bot{token}/sendMessage",
                                 {"chat_id": chat, "text": "\n".join(lines)}))
@@ -204,11 +238,17 @@ def notify(client, signals):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--probe", action="store_true", help="read live feeds without writing state")
-    parser.add_argument("--notify", action="store_true", help="notify from the current run's local signal file")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--probe", action="store_true", help="read live feeds without writing state")
+    mode.add_argument("--notify", action="store_true", help="notify from the current run's local signal file")
+    mode.add_argument("--test-discord", action="store_true", help="send a labeled test message")
     parser.add_argument("--state", type=Path, default=ROOT / "state.json")
     args = parser.parse_args()
     client = Client()
+    if args.test_discord:
+        webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+        message = "Testnachricht: Die Discord-Verbindung funktioniert. Das ist kein Radar-Treffer."
+        return 0 if notify_discord(client, webhook, [message]) else 1
     if args.notify:
         return 0 if notify(client, json.loads((ROOT / "new_signals.json").read_text(encoding="utf-8"))) else 1
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -221,7 +261,7 @@ def main():
         save(args.state, state)
         save(ROOT / "new_signals.json", results)
         for signal in results:
-            message = f"- {signal['ticker']} | {signal['category']} | {signal['score']} | {signal['status']}"
+            message = "- " + signal_line(signal)
             print(message)
             if os.environ.get("GITHUB_STEP_SUMMARY"):
                 with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
@@ -231,4 +271,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
