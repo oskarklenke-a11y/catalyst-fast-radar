@@ -3,10 +3,10 @@ import json
 import unittest
 from decimal import Decimal
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from paper import simulate
-from radar import assess, classify, scan, ticker_for
+from radar import assess, classify, notify, notify_discord, scan, ticker_for
 from sources import Client, Event, SourceError, UTC, feed_events, insider_purchase, load_awards
 
 NOW = dt.datetime(2026, 12, 9, 12, tzinfo=UTC)
@@ -153,6 +153,45 @@ class RadarTest(unittest.TestCase):
         self.assertEqual(trade["net_pnl_usd"], "87.06")
 
 
+class DiscordTest(unittest.TestCase):
+    webhook = "https://discord.com/api/webhooks/123/example-test-token"
+
+    def test_sends_relevant_signals_to_discord_without_mentions(self):
+        client = Mock()
+        client.get.return_value = b'{"id":"456"}'
+        signal = {"ticker": "NVDA", "category": "partnership", "score": 82, "status": "Frühindikator"}
+        with patch.dict("os.environ", {"DISCORD_WEBHOOK_URL": self.webhook}):
+            self.assertTrue(notify(client, [signal]))
+        (url, body), _ = client.get.call_args
+        self.assertEqual(url, self.webhook + "?wait=true")
+        self.assertIn("NVDA | partnership | 82 | Frühindikator", body["content"])
+        self.assertEqual(body["allowed_mentions"], {"parse": []})
+
+    def test_empty_scan_makes_no_request(self):
+        client = Mock()
+        with patch.dict("os.environ", {"DISCORD_WEBHOOK_URL": self.webhook}):
+            self.assertTrue(notify(client, []))
+        client.get.assert_not_called()
+
+    def test_batches_messages_below_discord_limit(self):
+        client = Mock()
+        client.get.return_value = b'{"id":"456"}'
+        self.assertTrue(notify_discord(client, self.webhook, ["X" * 115] * 16))
+        self.assertEqual(client.get.call_count, 2)
+        for args, _ in client.get.call_args_list:
+            self.assertLessEqual(len(args[1]["content"]), 2000)
+
+    def test_invalid_or_unconfirmed_webhook_fails_without_exposing_url(self):
+        client = Mock()
+        with patch("builtins.print") as output:
+            self.assertFalse(notify_discord(client, "https://example.com/hidden-url", ["Test"]))
+            client.get.assert_not_called()
+            for response in (b'{}', b'not JSON'):
+                client.get.return_value = response
+                self.assertFalse(notify_discord(client, self.webhook, ["Test"]))
+        self.assertNotIn("hidden-url", str(output.mock_calls))
+        self.assertNotIn(self.webhook, str(output.mock_calls))
+
+
 if __name__ == "__main__":
     unittest.main()
-
