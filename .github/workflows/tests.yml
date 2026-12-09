@@ -2,6 +2,8 @@ name: Tests
 on:
   push:
   pull_request:
+    paths-ignore:
+      - radar-handoff.json
   workflow_dispatch:
 permissions:
   contents: read
