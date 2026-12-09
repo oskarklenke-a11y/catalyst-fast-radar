@@ -1,0 +1,60 @@
+name: Fast Radar
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Live-Quellen prüfen, ohne Status zu schreiben
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: fast-radar
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.event.repository.visibility == 'public' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -m unittest -v
+      - name: Live-Quellen prüfen
+        if: inputs.probe == true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python3 radar.py --probe
+      - name: Neue Ereignisse prüfen
+        if: inputs.probe != true
+        id: scan
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          rc=0
+          python3 radar.py || rc=$?
+          if test -f new_signals.json; then echo 'ready=true' >> "$GITHUB_OUTPUT"; fi
+          exit "$rc"
+      - name: Checkpoint speichern
+        if: steps.scan.outputs.ready == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- state.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update radar checkpoint'
+            git push
+          fi
+      - name: Relevante Ereignisse an Telegram melden
+        if: steps.scan.outputs.ready == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 radar.py --notify
+      - name: Quellenfehler sichtbar machen
+        if: steps.scan.outcome == 'failure'
+        run: exit 1
