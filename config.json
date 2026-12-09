@@ -53,9 +53,9 @@
       "url": "https://nvidianews.nvidia.com/cats/press_release.xml"
     },
     {
-      "id": "fda-news",
-      "source": "FDA",
-      "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"
+      "id": "businesswire-tech",
+      "source": "Newswire",
+      "url": "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFpQWg=="
     }
   ]
 }
