@@ -1,5 +1,7 @@
 {
   "schema": 1,
-  "kind": "idle",
-  "signals": []
+  "kind": "transport_test",
+  "state_commit": "06b833edc77a0d1a6112eb52024cd03c150d61fe",
+  "signals": [],
+  "test_id": "48419719105-1"
 }
