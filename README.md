@@ -1,0 +1,67 @@
+# Catalyst Fast Radar 1.0
+
+Regelbasierter Aktienscreener auf Basis des ursprünglichen SEC-Prototyps. Python 3.10+ und die Standardbibliothek genügen. Der Radar hat keine Broker-Anbindung und verwendet keine kostenpflichtige API.
+
+## Lokal prüfen
+
+Im Projektordner ausführen:
+
+```sh
+python -m unittest -v
+python radar.py --probe
+python radar.py
+```
+
+Der Probe-Modus ruft die Quellen ab und meldet verarbeitete Einträge sowie Fehler pro Quelle. Er schreibt keinen Status und sendet keine Nachrichten. Für den SEC-Abruf muss `SEC_USER_AGENT` als Umgebungsvariable gesetzt sein. Verwende einen Projektnamen gefolgt von einer erreichbaren Kontaktadresse, möglichst einer Funktionsadresse. Der erste reguläre Lauf baut für jede erfolgreiche Quelle eine Ausgangsbasis ohne Rückmeldungen zu bereits sichtbaren Ereignissen auf.
+
+## GitHub Actions
+
+1. Lege ein separates öffentliches Repository an und übertrage das Projekt inklusive `.github/workflows/` in den Standardbranch. Verwende eine GitHub-Noreply-Adresse für eigene Commits. Die mitgelieferten Standard-Runner sind für öffentliche Repositories kostenlos. Beide Jobs überspringen Repositories, die GitHub nicht als öffentlich meldet.
+2. Lege in **Settings → Secrets and variables → Actions** das Repository-Secret `SEC_USER_AGENT` mit Projektname und erreichbarer Kontaktadresse an. Der Kontakt wird im HTTP-Header an die SEC gesendet. Speichere ihn ausschließlich als Secret.
+3. Starte unter **Actions → Fast Radar → Run workflow** zuerst mit aktiviertem **Probe**. Erwarte einen erfolgreichen Lauf für jede konfigurierte Quelle. Starte danach einmal ohne Probe und prüfe den Commit mit `state.json`. Das Workflow-Token benötigt nur für diesen Job Schreibzugriff auf Inhalte. Regeln für den Standardbranch müssen den Status-Commit zulassen.
+4. Der Zeitplan läuft auf dem Standardbranch zu UTC-Minuten 02, 07, …, 57. GitHub kann Läufe verzögern oder verwerfen und nach 60 Tagen ohne Repository-Aktivität deaktivieren. Unter **Actions** kannst du den Zeitplan stoppen. Der Standard-Runner benötigt keinen eingeschalteten eigenen Rechner.
+5. Optional `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` als Actions-Secrets hinterlegen. Ohne beide Werte bleibt Telegram aus. Der Workflow zeigt im Jobbericht nur neue Signale oberhalb der Schwelle an. Telegram sendet dieselben strukturierten Angaben nach erfolgreicher Speicherung. Bei einem Versandfehler schlägt der Schritt sichtbar fehl und sendet die Meldung nicht automatisch erneut.
+
+## Quellen und Abdeckung
+
+| Quelle | Verarbeitung |
+| --- | --- |
+| [SEC EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) | 8-K-, 6-K- und Form-4-Atom-Feeds. 8-K-Itemcodes liefern grobe Hinweise. Form 4 zählt nur bei explizitem Transaktionscode P und Erwerbscode A in einer nicht derivativen Transaktion. |
+| [NVIDIA Investor Relations](https://investor.nvidia.com/investor-resources/rss/default.aspx) | Beispiel für direkt veröffentlichte Unternehmensmeldungen. Weitere zulässige offizielle HTTPS-RSS-/Atom-Feeds lassen sich pro Ticker in `config.json` ergänzen. |
+| [USAspending](https://api.usaspending.gov/docs/endpoints) | Ein täglicher Abruf der ersten 100 gefilterten Vertragsdatensätze ab 10 Mio. USD. Empfänger werden nur über exakte konfigurierte Firmennamen zugeordnet. Vertragsbeginn und erfasste Auftragssumme können sich vom Zeitpunkt und Umfang einer neuen Vergabe unterscheiden. |
+| [GlobeNewswire-RSS](https://www.globenewswire.com/rss/list) | Frei lesbare Unternehmensnachrichten. Zuordnung nur, wenn der Titel genau eine konfigurierte Firma erkennen lässt. Feed-Texte werden nur flüchtig verarbeitet. |
+
+Die mitgelieferte öffentliche Firmenliste enthält NVDA, LMT, RTX und MRNA als Beispiele. Einträge außerhalb dieser Liste werden verworfen. Ergänze weitere Unternehmen mit Ticker, SEC-CIK und eindeutigen öffentlichen Firmennamen. Stelle bei zusätzlichen Feeds sicher, dass deren Bedingungen die geplante Abruffrequenz und Verarbeitung zulassen.
+
+Pro Host beginnt höchstens ein Abruf pro Sekunde pro Prozess. Der Client setzt Zeit- und Größenlimits und stoppt für den Rest des Laufs bei HTTP 403, 429, 503 oder einer Fehlerantwort mit Retry-After. Der SEC-Gesamtgrenzwert gilt auch über andere Prozesse und Rechner hinweg. GitHub serialisiert geplante und manuelle Scans über dieselbe Concurrency-Gruppe. Andere erfolgreiche Quellen werden bei Teilausfällen weiterverarbeitet. Das Workflow-Ergebnis weist auf Teilausfälle hin.
+
+## Bewertung und Speicherung
+
+Die Regeln erkennen englische Begriffe und SEC-Itemcodes für Fusionen und Übernahmen, größere US-Aufträge, FDA-Zulassungen, strategische Partnerschaften, Finanzierungszusagen, Insiderkäufe, Restrukturierungen, positive Studienendpunkte, Verwässerung und Insolvenzrisiken. Risiken haben bei mehreren Treffern Vorrang. Gerüchte, frühere Ankündigungen und einige Negationen senken die Bewertung oder verhindern einen Treffer.
+
+Der Score addiert Ereignisgewicht, Aktualität, Quellvertrauen und gegebenenfalls das Verhältnis von gemeldeter Auftragssumme zu Marktkapitalisierung. Die Marktkapitalisierung kann als USD-Betrag in `config.json` gepflegt werden. Die Vorgabe ist `null`, damit fehlende Daten als unbekannt behandelt werden. Der Abschlag für unsichere Formulierungen wird getrennt protokolliert. Der Score liegt zwischen 0 und 100 und die Meldeschwelle bei 62. Die Angabe „eingepreist“ ist eine Textheuristik für frühere Ankündigungen. In allen übrigen Fällen bleibt sie unbekannt.
+
+Ein „Bestätigter Katalysator“ ist eine als konkret erkannte Primärquellenmeldung. Der Status ersetzt keine unabhängige Prüfung. Unsichere Quellen oder SEC-Itemcodes ergeben einen „Frühindikator“. Insolvenz, Verwässerung und ähnliche Ereignisse werden als „Risikowarnung“ eingestuft.
+
+`state.json` enthält gehashte Ereigniskennungen, strukturierte Scores und öffentliche Unternehmenssymbole. Der Workflow speichert den Zustand als Git-Commit. Zwei Läufe teilen dadurch dieselbe Duplikaterkennung. IDs und identische normalisierte syndizierte Überschriften werden 45 Tage vorgehalten. Der aktive Status enthält die letzten 1.000 Signale. Git-Historie und Jobberichte bleiben öffentlich. Rohtexte, Personennamen aus Form 4, Quell-URLs aus Meldungen, Secrets und Kursdateien werden nicht veröffentlicht. Nutze das Repo nur für eine öffentliche Beispiel-Firmenliste.
+
+## Paper-Trading und Performance
+
+Der Simulator verarbeitet lokal eine eigene USD-Bid/Ask-Datei mit belegbaren Zeitstempeln. Verwende dafür frei nutzbare Kursdaten oder einen zulässigen Export mit überprüfbarem Anbieterlink. Es gibt keinen eingebauten Kursdownload und keine automatische Paper-Ausführung auf GitHub.
+
+```csv
+ticker,timestamp,bid,ask,currency,source
+NVDA,2026-12-09T15:15:00Z,100.00,100.10,USD,https://example.com/synthetic
+```
+
+Die Beispielzeile ist synthetisch. Ausführen mit `python paper.py quotes.csv`. Der Simulator wählt für bestätigte Katalysatoren das erste Angebot nach der **Erkennung** und nach 24 Stunden Haltedauer das nächste verfügbare Geldkursangebot. Beide Einstiegs- und Ausstiegsfenster enden nach fünf Tagen. Standardannahmen sind 1.000 USD pro unabhängiger Position, ganze Aktien, 1 USD Gebühr und fünf Basispunkte Slippage pro Seite zusätzlich zur Geld-Brief-Spanne. Ausführungen in der Zukunft sind ausgeschlossen. `performance.json` enthält verwendete Kurse, Zeitstempel, Quell-URLs, Modellparameter, offene Fälle und Nettoperformance geschlossener Simulationen. Das Modell bildet weder Portfoliolimits, Börsenkalender, Liquiditätsgrenzen, Markteinfluss, Steuern, Splits noch Dividenden ab. Verwende Kurszeilen aus gewünschten tatsächlichen Handelssitzungen. Die Auswertung reicht so weit zurück wie der verwendete Signalstand und die Kursdatei.
+
+## Grenzen und Prüfstatus
+
+- Fünf Minuten sind ein Sollintervall, kein Echtzeitversprechen. Quellfenster können bei vielen Meldungen überlaufen. USAspending wird zudem aufgrund der amtlichen Veröffentlichungsverzögerung täglich abgefragt.
+- Der Radar liest bei 8-K und 6-K Überschrift und Feed-Zusammenfassung. Volltextanhänge, semantisch ähnliche Überschriften, fremdsprachige Texte und ungenannte Empfänger können durchfallen. Vergabedaten sind keine vollständige Abdeckung. FDA-Ereignisse werden anhand erkannter Unternehmensmeldungen erfasst.
+- GitHub-Runner können durch SEC-IP-Regeln abgewiesen werden. Bei wiederholten HTTP-Fehlern den Scanner pausieren und die Ursache prüfen. Die Software umgeht keine Sperren.
+- Synthetische Tests prüfen Auswertung, Form 4, Vergaben, Duplikaterkennung, Teilfehler und simulierte Ausführungskosten. Beim lokalen Live-Probe-Versuch waren die Netzwerkverbindungen zu den drei öffentlichen Nicht-SEC-Quellen gesperrt. EDGAR wurde ohne deklarierten Kontakt übersprungen. Ein erfolgreicher Cloud-Live-Lauf steht aus.
+- Die beiden bestehenden ChatGPT-Screener werden unabhängig von diesem Projekt betrieben.
+
+[GitHub Actions – Kosten](https://docs.github.com/en/actions/concepts/billing-and-usage) · [GitHub Actions – Zeitpläne](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) · [SEC Fair Access](https://www.sec.gov/about/developer-resources)
