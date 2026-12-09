@@ -1,0 +1,178 @@
+"""Adapters for public feeds. Never persist raw feed text."""
+import datetime as dt
+import email.utils
+import html
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+
+UTC = dt.timezone.utc
+SEC = "www.sec.gov"
+FEEDS = {
+    form: f"https://{SEC}/cgi-bin/browse-edgar?action=getcurrent&type={form}&owner=include&count=100&output=atom"
+    for form in ("8-K", "6-K", "4")
+}
+AWARDS = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+
+
+@dataclass
+class Event:
+    source: str
+    trust: int
+    key: str
+    title: str
+    description: str
+    url: str
+    published: dt.datetime
+    ticker: str = ""
+    amount: float = 0
+    kind: str = ""
+
+
+def timestamp(value):
+    try:
+        instant = dt.datetime.fromisoformat(value.removesuffix("Z") + "+00:00" if value.endswith("Z") else value)
+    except ValueError:
+        instant = email.utils.parsedate_to_datetime(value)
+    return instant.astimezone(UTC) if instant.tzinfo else instant.replace(tzinfo=UTC)
+
+
+def clean(value):
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", value or "")).split())
+
+
+class SourceError(Exception):
+    pass
+
+
+class SameHost(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        old = urllib.parse.urlsplit(req.full_url)
+        new = urllib.parse.urlsplit(newurl)
+        if new.scheme != "https" or new.netloc != old.netloc:
+            raise SourceError("cross-origin redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class Client:
+    def __init__(self):
+        self.opener = urllib.request.build_opener(SameHost())
+        self.next_request = {}
+        self.blocked = set()
+
+    def get(self, url, body=None, max_bytes=4_000_000):
+        parsed = urllib.parse.urlsplit(url)
+        host = parsed.hostname
+        if parsed.scheme != "https" or not host or parsed.username or parsed.password:
+            raise SourceError("invalid HTTPS endpoint")
+        if host in self.blocked:
+            raise SourceError("host suspended for this run")
+        agent = "CatalystFastRadar/1.0"
+        if host == SEC:
+            agent = os.environ.get("SEC_USER_AGENT", "").strip()
+            if not re.fullmatch(r".+ [^\s@]+@[^\s@]+\.[^\s@]+", agent) or not agent.isascii():
+                raise SourceError("SEC_USER_AGENT missing or invalid")
+        time.sleep(max(0, self.next_request.get(host, 0) - time.monotonic()))
+        self.next_request[host] = time.monotonic() + 1
+        data = json.dumps(body).encode() if body is not None else None
+        headers = {"User-Agent": agent, "Accept-Encoding": "identity"}
+        if data is not None:
+            headers["Content-Type"] = "application/json"
+        try:
+            with self.opener.open(urllib.request.Request(url, data, headers), timeout=12) as result:
+                data = result.read(max_bytes + 1)
+        except urllib.error.HTTPError as error:
+            if error.code in (403, 429, 503) or error.headers.get("Retry-After"):
+                self.blocked.add(host)
+            raise SourceError(f"HTTP {error.code}") from None
+        except (OSError, ValueError):
+            raise SourceError("connection failed") from None
+        if len(data) > max_bytes:
+            raise SourceError("response exceeds limit")
+        return data
+
+
+def feed_events(data, source, trust, ticker="", kind=""):
+    if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+        raise ValueError("unexpected XML declaration")
+    root = ET.fromstring(data)
+    for element in root.iter():
+        element.tag = element.tag.rsplit("}", 1)[-1]
+    if root.tag not in ("rss", "feed"):
+        raise ValueError("expected RSS or Atom")
+    found = root.findall("entry") if root.tag == "feed" else root.findall("channel/item")
+    for row in found:
+        date = row.findtext("published") or row.findtext("pubDate") or row.findtext("updated")
+        links = row.findall("link")
+        link = next((e.get("href", e.text or "") for e in links if e.get("rel", "alternate") == "alternate"), "")
+        parsed = urllib.parse.urlsplit(link)
+        if not date or parsed.scheme != "https" or not parsed.hostname:
+            continue
+        if source == "SEC" and (parsed.hostname != SEC or not parsed.path.startswith("/Archives/")):
+            continue
+        try:
+            published = timestamp(date)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        yield Event(source, trust, row.findtext("id") or row.findtext("guid") or link,
+                    clean(row.findtext("title")), clean(row.findtext("summary") or row.findtext("description")),
+                    link, published, ticker, kind=kind)
+
+
+def load_awards(client, now, companies):
+    # Award-level totals can include modifications. Treat these rows as leads.
+    start = (now - dt.timedelta(days=45)).date().isoformat()
+    query = {
+        "filters": {
+            "time_period": [{"start_date": start, "end_date": now.date().isoformat()}],
+            "award_type_codes": ["A", "B", "C", "D"],
+            "award_amounts": [{"lower_bound": 10_000_000}],
+        },
+        "fields": ["Award ID", "Recipient Name", "Start Date", "Award Amount"],
+        "sort": "Start Date", "order": "desc", "page": 1, "limit": 100,
+    }
+    awards = json.loads(client.get(AWARDS, query))
+    if not isinstance(awards.get("results"), list):
+        raise ValueError("unexpected award payload")
+    for row in awards["results"]:
+        recipient = (row.get("Recipient Name") or "").casefold()
+        ticker = next((symbol for symbol, company in companies.items()
+                       if recipient in [alias.casefold() for alias in company.get("award_names", [])]), "")
+        key = row.get("generated_internal_id")
+        if not ticker or not key or not row.get("Start Date") or not row.get("Award Amount"):
+            continue
+        url = "https://www.usaspending.gov/award/" + urllib.parse.quote(key, safe="")
+        yield Event("USAspending", 20, key, "", "", url, timestamp(row["Start Date"]), ticker,
+                    float(row["Award Amount"]), "award")
+
+
+def insider_purchase(client, event):
+    """Read the explicit Form 4 transaction code and direction, not the title."""
+    index = client.get(event.url, max_bytes=600_000).decode("utf-8", "replace")
+    matches = re.findall(r'href="([^"]+\.xml)"', index, re.I)
+    for link in matches:
+        url = urllib.parse.urljoin(event.url, html.unescape(link))
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.netloc != SEC or not parsed.path.startswith("/Archives/") or "/xsl" in parsed.path:
+            continue
+        data = client.get(url, max_bytes=600_000)
+        if b"<!DOCTYPE" in data.upper():
+            raise ValueError("unexpected Form 4 XML")
+        root = ET.fromstring(data)
+        ticker = (root.findtext("issuer/issuerTradingSymbol") or "").upper()
+        for tx in root.findall(".//nonDerivativeTransaction"):
+            code = tx.findtext("transactionCoding/transactionCode")
+            direction = tx.findtext("transactionAmounts/transactionAcquiredDisposedCode/value")
+            if code == "P" and direction == "A":
+                event.ticker = ticker
+                event.kind = "purchase"
+                return True
+        return False
+    raise SourceError("Form 4 XML unavailable")
+
