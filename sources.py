@@ -108,13 +108,14 @@ def feed_events(data, source, trust, ticker="", kind=""):
         raise ValueError("expected RSS or Atom")
     found = root.findall("entry") if root.tag == "feed" else root.findall("channel/item")
     for row in found:
-        date = row.findtext("published") or row.findtext("pubDate") or row.findtext("updated")
+        date = row.findtext("published") or row.findtext("pubDate") or row.findtext("updated") or row.findtext("date")
         links = row.findall("link")
         link = next((e.get("href", e.text or "") for e in links if e.get("rel", "alternate") == "alternate"), "")
         parsed = urllib.parse.urlsplit(link)
-        if not date or parsed.scheme != "https" or not parsed.hostname:
+        if not date or parsed.scheme not in ("https", "http") or not parsed.hostname:
             continue
-        if source == "SEC" and (parsed.hostname != SEC or not parsed.path.startswith("/Archives/")):
+        if source == "SEC" and (parsed.scheme != "https" or parsed.hostname != SEC
+                                or not parsed.path.startswith("/Archives/")):
             continue
         try:
             published = timestamp(date)
