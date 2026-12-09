@@ -20,7 +20,15 @@ Der Probe-Modus ruft die Quellen ab und meldet verarbeitete Einträge sowie Fehl
 2. Lege in **Settings → Secrets and variables → Actions** das Repository-Secret `SEC_USER_AGENT` mit Projektname und erreichbarer Kontaktadresse an. Der Kontakt wird im HTTP-Header an die SEC gesendet. Speichere ihn ausschließlich als Secret.
 3. Starte unter **Actions → Fast Radar → Run workflow** zuerst mit aktiviertem **Probe**. Erwarte einen erfolgreichen Lauf für jede konfigurierte Quelle. Starte danach einmal ohne Probe und prüfe den Commit mit `state.json`. Das Workflow-Token benötigt nur für diesen Job Schreibzugriff auf Inhalte. Regeln für den Standardbranch müssen den Status-Commit zulassen.
 4. Der Zeitplan läuft auf dem Standardbranch zu UTC-Minuten 02, 07, …, 57. GitHub kann Läufe verzögern oder verwerfen und nach 60 Tagen ohne Repository-Aktivität deaktivieren. Unter **Actions** kannst du den Zeitplan stoppen. Der Standard-Runner benötigt keinen eingeschalteten eigenen Rechner.
-5. Optional `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` als Actions-Secrets hinterlegen. Ohne beide Werte bleibt Telegram aus. Der Workflow zeigt im Jobbericht nur neue Signale oberhalb der Schwelle an. Telegram sendet dieselben strukturierten Angaben nach erfolgreicher Speicherung. Bei einem Versandfehler schlägt der Schritt sichtbar fehl und sendet die Meldung nicht automatisch erneut.
+5. Der Workflow zeigt im Jobbericht neue Signale oberhalb der Schwelle an. Die gleichen Angaben können nach erfolgreicher Speicherung an Discord gesendet werden.
+
+## Discord-Benachrichtigungen
+
+1. Erstelle in einem Discord-Textkanal unter **Kanal bearbeiten → Integrationen → Webhooks** einen Webhook und kopiere seine URL. Aktiviere in der Discord-App **Alle Nachrichten** für den Kanal, wenn du Handy-Push für jeden Treffer möchtest. [Discord-Webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks) · [Discord-Benachrichtigungen](https://support.discord.com/hc/en-us/articles/218892547--Mobile-Notifications-Settings-101)
+2. Lege in GitHub unter **Settings → Secrets and variables → Actions** das Repository-Secret `DISCORD_WEBHOOK_URL` an. Füge die komplette URL dort ein. Die URL ermöglicht das Posten im Kanal und gehört ausschließlich ins Secret.
+3. Aktiviere unter **Actions → Fast Radar → Run workflow** die Option **Eine gekennzeichnete Testnachricht an Discord senden**. Dieser Modus sendet nur einen Zustellungstest und führt keinen Scan aus. Discord bestätigt die Annahme der Nachricht, und der Lauf meldet einen Fehler, wenn die Bestätigung ausbleibt.
+
+Im normalen Betrieb sendet der Radar ausschließlich neue Signale oberhalb der Schwelle. Die Nachricht enthält Ticker, Ereignisart, Score, Einstufung und den Link zum GitHub-Lauf. Ohne Discord-Secret kann die bestehende Telegram-Anbindung über `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` verwendet werden. Bei einem Versandfehler bleibt der Treffer im GitHub-Bericht gespeichert und der Schritt meldet den Fehler.
 
 ## Quellen und Abdeckung
 
