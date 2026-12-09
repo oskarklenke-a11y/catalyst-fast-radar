@@ -8,6 +8,10 @@ on:
         description: Live-Quellen prüfen, ohne Status zu schreiben
         type: boolean
         default: true
+      test_discord:
+        description: Eine gekennzeichnete Testnachricht an Discord senden
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -23,13 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 -m unittest -v
+      - name: Discord-Testnachricht senden
+        if: inputs.test_discord == true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 radar.py --test-discord
       - name: Live-Quellen prüfen
-        if: inputs.probe == true
+        if: inputs.test_discord != true && inputs.probe == true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python3 radar.py --probe
       - name: Neue Ereignisse prüfen
-        if: inputs.probe != true
+        if: inputs.test_discord != true && inputs.probe != true
         id: scan
         continue-on-error: true
         env:
@@ -49,9 +58,10 @@ jobs:
             git commit -m 'Update radar checkpoint'
             git push
           fi
-      - name: Relevante Ereignisse an Telegram melden
+      - name: Relevante Ereignisse melden
         if: steps.scan.outputs.ready == 'true'
         env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 radar.py --notify
