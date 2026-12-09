@@ -12,6 +12,10 @@ on:
         description: Eine gekennzeichnete Testnachricht an Discord senden
         type: boolean
         default: false
+      test_handoff:
+        description: Übergabe an ChatGPT ohne Marktsignal testen
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -28,17 +32,17 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 -m unittest -v
       - name: Discord-Testnachricht senden
-        if: inputs.test_discord == true
+        if: inputs.test_discord == true && inputs.test_handoff != true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 radar.py --test-discord
       - name: Live-Quellen prüfen
-        if: inputs.test_discord != true && inputs.probe == true
+        if: inputs.test_handoff != true && inputs.test_discord != true && inputs.probe == true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python3 radar.py --probe
       - name: Neue Ereignisse prüfen
-        if: inputs.test_discord != true && inputs.probe != true
+        if: inputs.test_handoff != true && inputs.test_discord != true && inputs.probe != true
         id: scan
         continue-on-error: true
         env:
@@ -49,6 +53,7 @@ jobs:
           if test -f new_signals.json; then echo 'ready=true' >> "$GITHUB_OUTPUT"; fi
           exit "$rc"
       - name: Checkpoint speichern
+        id: checkpoint
         if: steps.scan.outputs.ready == 'true'
         run: |
           git config user.name 'github-actions[bot]'
@@ -65,6 +70,27 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 radar.py --notify
+      - name: Radar-Treffer an ChatGPT übergeben
+        if: "!cancelled() && (inputs.test_handoff == true || steps.checkpoint.outcome == 'success')"
+        env:
+          HANDOFF_TEST: ${{ inputs.test_handoff }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          handoff_dir=$(mktemp -d)
+          git fetch --no-tags origin refs/heads/radar-signal-handoff
+          git worktree add --detach "$handoff_dir" FETCH_HEAD
+          state_commit=$(git rev-parse HEAD)
+          test_args=()
+          if [[ "$HANDOFF_TEST" == "true" ]]; then
+            test_args=(--test-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          python3 handoff.py state.json "$handoff_dir/radar-handoff.json" "$state_commit" "${test_args[@]}"
+          if ! git -C "$handoff_dir" diff --quiet -- radar-handoff.json; then
+            git -C "$handoff_dir" add -- radar-handoff.json
+            git -C "$handoff_dir" commit -m 'Update Fast Radar handoff'
+            git -C "$handoff_dir" push origin HEAD:refs/heads/radar-signal-handoff
+          fi
       - name: Quellenfehler sichtbar machen
         if: steps.scan.outcome == 'failure'
         run: exit 1
