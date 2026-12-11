@@ -34,7 +34,13 @@ Der Worker benötigt das verschlüsselte Cloudflare-Secret `GITHUB_ACTIONS_TOKEN
 2. Lege in GitHub unter **Settings → Secrets and variables → Actions** das Repository-Secret `DISCORD_WEBHOOK_URL` an. Füge die komplette URL dort ein. Die URL ermöglicht das Posten im Kanal und gehört ausschließlich ins Secret.
 3. Aktiviere unter **Actions → Fast Radar → Run workflow** die Option **Eine gekennzeichnete Testnachricht an Discord senden**. Dieser Modus sendet nur einen Zustellungstest und führt keinen Scan aus. Discord bestätigt die Annahme der Nachricht, und der Lauf meldet einen Fehler, wenn die Bestätigung ausbleibt.
 
-Im normalen Betrieb sendet der Radar ausschließlich neue Signale oberhalb der Schwelle. Die Nachricht enthält Ticker, Ereignisart, Score, Einstufung und den Link zum GitHub-Lauf. Ohne Discord-Secret kann die bestehende Telegram-Anbindung über `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` verwendet werden. Bei einem Versandfehler bleibt der Treffer im GitHub-Bericht gespeichert und der Schritt meldet den Fehler.
+Bei Marktereignissen sendet der Radar ausschließlich neue Signale oberhalb der Schwelle. Die Nachricht enthält Ticker, Ereignisart, Score, Einstufung und den Link zum GitHub-Lauf. Ohne Discord-Secret kann die bestehende Telegram-Anbindung über `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` verwendet werden. Bei einem Versandfehler bleibt der Treffer im GitHub-Bericht gespeichert und der Schritt meldet den Fehler.
+
+## Quellenüberwachung
+
+Jeder reguläre Radar-Lauf schreibt pro Quelle in `state.json` den letzten Abrufversuch, dessen Ergebnis und den letzten erfolgreichen Abruf. Eine gültige Antwort mit null Meldungen zählt als Erfolg. Bei SEC Form 4 zählt ein Fehler beim Abruf benötigter Details als unvollständiger Quellenabruf. Ein turnusbedingt übersprungener USAspending-Abruf verändert den Zeitstempel nicht.
+
+Die Fristen stehen in `config.json` unter `source_outage_hours`. Standard sind **2 Stunden**, für das täglich abgefragte USAspending **26 Stunden**. Die Frist beginnt mit dem letzten Erfolg oder mit dem ersten überwachten Versuch, wenn die Quelle noch nie erreichbar war. Sobald eine Frist abläuft, sendet der Workflow einen **Quellenalarm** über den bestehenden Discord-Webhook. Er wiederholt einen bestätigten Alarm erst nach zwischenzeitlich erfolgreichem Abruf. Wenn die Zustellung fehlschlägt, versucht der nächste reguläre Lauf sie erneut. Quellenalarme lösen keine ChatGPT-Sofortanalyse aus. Der Alarmversand benötigt einen laufenden GitHub-Workflow und eine erreichbare Discord-Schnittstelle.
 
 ## Sofortanalyse in ChatGPT
 
