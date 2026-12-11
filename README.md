@@ -19,8 +19,14 @@ Der Probe-Modus ruft die Quellen ab und meldet verarbeitete Einträge sowie Fehl
 1. Lege ein separates öffentliches Repository an und übertrage das Projekt inklusive `.github/workflows/` in den Standardbranch. Verwende eine GitHub-Noreply-Adresse für eigene Commits. Die mitgelieferten Standard-Runner sind für öffentliche Repositories kostenlos. Beide Jobs überspringen Repositories, die GitHub nicht als öffentlich meldet.
 2. Lege in **Settings → Secrets and variables → Actions** das Repository-Secret `SEC_USER_AGENT` mit Projektname und erreichbarer Kontaktadresse an. Der Kontakt wird im HTTP-Header an die SEC gesendet. Speichere ihn ausschließlich als Secret.
 3. Starte unter **Actions → Fast Radar → Run workflow** zuerst mit aktiviertem **Probe**. Erwarte einen erfolgreichen Lauf für jede konfigurierte Quelle. Starte danach einmal ohne Probe und prüfe den Commit mit `state.json`. Das Workflow-Token benötigt nur für diesen Job Schreibzugriff auf Inhalte. Regeln für den Standardbranch müssen den Status-Commit zulassen.
-4. Der Zeitplan läuft auf dem Standardbranch zu UTC-Minuten 02, 07, …, 57. GitHub kann Läufe verzögern oder verwerfen und nach 60 Tagen ohne Repository-Aktivität deaktivieren. Unter **Actions** kannst du den Zeitplan stoppen. Der Standard-Runner benötigt keinen eingeschalteten eigenen Rechner.
+4. Der kostenlose Cloudflare-Worker `fast-radar-scheduler` startet den Workflow auf `main` alle fünf Minuten über `workflow_dispatch`. Der Standard-Runner benötigt keinen eingeschalteten eigenen Rechner. Manuelle Starts über **Run workflow** bleiben verfügbar.
 5. Der Workflow zeigt im Jobbericht neue Signale oberhalb der Schwelle an. Die gleichen Angaben können nach erfolgreicher Speicherung an Discord gesendet werden.
+
+## Cloudflare-Zeitgeber
+
+Der Worker-Code steht in `cloudflare/worker.mjs`. In Cloudflare Workers Free ist für die Produktionsumgebung der Cron-Trigger `*/5 * * * *` eingerichtet. Mit `RADAR_MODE=live` startet er reguläre Scans. Ohne die Einstellung prüft er nur die Datenquellen.
+
+Der Worker benötigt das verschlüsselte Cloudflare-Secret `GITHUB_ACTIONS_TOKEN`. Verwende dafür einen Fine-grained GitHub-Token, der ausschließlich auf dieses Repository beschränkt ist und **Actions → Read and write** hat. Hinterlege einen neuen Token vor Ablauf des aktuellen. In **Cloudflare → Observability** steht zu angenommenen Starts die GitHub-Lauf-ID. GitHub zeigt die Cloudflare-Starts als `workflow_dispatch` an.
 
 ## Discord-Benachrichtigungen
 
