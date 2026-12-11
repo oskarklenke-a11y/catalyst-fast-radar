@@ -19,7 +19,8 @@
     "46faf9d8f2d91f2cfe09ce8c07549081f55bde9e9ed378fccd49855cddb48638": "2026-12-11T22:05:18.284071+00:00",
     "706c60acd5a616c5493d8a8f9536fbc7d440b13e274fa671e8af07eaebf50fc9": "2026-12-11T22:05:18.284071+00:00",
     "04c1dde2393debd3e64b0623cb13391eaab9b6cfdf8359393fe72c94dbfa1f8b": "2026-12-11T22:05:18.284071+00:00",
-    "9edeb13378dd2d3e3b9c406cdf0474af02f6b8af404d052dd9db8d1f9dc6171c": "2026-12-11T22:05:18.284071+00:00"
+    "9edeb13378dd2d3e3b9c406cdf0474af02f6b8af404d052dd9db8d1f9dc6171c": "2026-12-11T22:05:18.284071+00:00",
+    "0b33363086d53f06e845eb761d9fe9994c0e69a463f0d0e560f9ab03ca20fb93": "2026-12-11T22:10:16.240241+00:00"
   },
   "correlations": {},
   "initialized": [
@@ -35,37 +36,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_success_utc": "2026-12-11T22:10:16.240241+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_attempt_utc": "2026-12-11T22:10:16.240241+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_success_utc": "2026-12-11T22:10:16.240241+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_attempt_utc": "2026-12-11T22:10:16.240241+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_success_utc": "2026-12-11T22:10:16.240241+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_attempt_utc": "2026-12-11T22:10:16.240241+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_success_utc": "2026-12-11T22:10:16.240241+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_attempt_utc": "2026-12-11T22:10:16.240241+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_success_utc": "2026-12-11T22:10:16.240241+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-11T22:05:18.284071+00:00",
+      "last_attempt_utc": "2026-12-11T22:10:16.240241+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
