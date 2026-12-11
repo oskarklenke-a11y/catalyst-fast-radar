@@ -230,7 +230,7 @@ def notify_discord(client, webhook, lines, *, title="**Catalyst Fast Radar**"):
     return True
 
 
-def notify_source_health(client, config, state, now):
+def notify_source_health(client, config, state, now, *, title="**Fast Radar · Quellenalarm**"):
     thresholds = config.get("source_outage_hours", {})
     outages = []
     lines = []
@@ -248,7 +248,7 @@ def notify_source_health(client, config, state, now):
     if not lines:
         return True
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
-    if not notify_discord(client, webhook, lines, title="**Fast Radar · Quellenalarm**"):
+    if not notify_discord(client, webhook, lines, title=title):
         return False
     for status in outages:
         status["outage_alerted"] = True
@@ -292,9 +292,17 @@ def main():
     args = parser.parse_args()
     client = Client()
     if args.test_discord:
-        webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
-        message = "Testnachricht: Die Discord-Verbindung funktioniert. Das ist kein Radar-Treffer."
-        return 0 if notify_discord(client, webhook, [message]) else 1
+        now = dt.datetime.now(UTC)
+        last_success = (now - dt.timedelta(hours=3)).isoformat()
+        simulated = {"source_health": {"TESTQUELLE (simulierter Ausfall)": {
+            "monitoring_since_utc": last_success,
+            "last_success_utc": last_success,
+            "outage_alerted": False,
+        }}}
+        delivered = notify_source_health(
+            client, {}, simulated, now, title="**Fast Radar · PROBE-QUELLENALARM**"
+        )
+        return 0 if delivered else 1
     if args.notify:
         return 0 if notify(client, json.loads((ROOT / "new_signals.json").read_text(encoding="utf-8"))) else 1
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
