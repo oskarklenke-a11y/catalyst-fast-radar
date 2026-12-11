@@ -124,9 +124,26 @@ def scan(client, config, state, now, probe=False):
     recent = state.setdefault("correlations", {})
     initialized = state.setdefault("initialized", [])
     history = state.setdefault("signals", [])
+    health = {}
+    if not probe:
+        previous_health = state.get("source_health", {})
+        health = {
+            name: previous_health.get(name, {
+                "monitoring_since_utc": now.isoformat(),
+                "last_success_utc": None,
+                "outage_alerted": False,
+            })
+            for name, _ in feeds
+        }
+        state["source_health"] = health
     for name, load in feeds:
-        if not probe and name == "USAspending" and state.get("awards_checked") == now.date().isoformat():
+        status = health.get(name)
+        if (name == "USAspending" and status and status["last_success_utc"]
+                and state.get("awards_checked") == now.date().isoformat()):
             continue
+        if status is not None:
+            status["last_attempt_utc"] = now.isoformat()
+            status["last_attempt_ok"] = False
         try:
             events = list(load())
         except (SourceError, ValueError, TypeError, ET.ParseError, KeyError) as error:
@@ -173,6 +190,10 @@ def scan(client, config, state, now, probe=False):
             initialized.append(name)
         if name == "USAspending":
             state["awards_checked"] = now.date().isoformat()
+        if name not in errors:
+            status["last_attempt_ok"] = True
+            status["last_success_utc"] = now.isoformat()
+            status["outage_alerted"] = False
     cutoff = now - dt.timedelta(days=45)
     for field in ("seen", "correlations"):
         state[field] = {key: value for key, value in state[field].items() if timestamp(value) >= cutoff}
@@ -184,12 +205,11 @@ def signal_line(signal):
     return f"{signal['ticker']} | {signal['category']} | {signal['score']} | {signal['status']}"
 
 
-def notify_discord(client, webhook, lines):
+def notify_discord(client, webhook, lines, *, title="**Catalyst Fast Radar**"):
     if not re.fullmatch(r"https://discord\.com/api/(?:v\d+/)?webhooks/\d+/[A-Za-z0-9_-]+", webhook):
         print("Discord: DISCORD_WEBHOOK_URL fehlt oder ist ungültig")
         return False
 
-    title = "**Catalyst Fast Radar**"
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     if repository and run_id:
@@ -207,6 +227,31 @@ def notify_discord(client, webhook, lines):
             print("Discord: Zustellung fehlgeschlagen")
             return False
     print("Discord: Zustellung bestätigt")
+    return True
+
+
+def notify_source_health(client, config, state, now):
+    thresholds = config.get("source_outage_hours", {})
+    outages = []
+    lines = []
+    for name, status in state.get("source_health", {}).items():
+        if status["outage_alerted"]:
+            continue
+        threshold = thresholds.get(name, thresholds.get("default", 2))
+        last_success = status["last_success_utc"]
+        reference = timestamp(last_success or status["monitoring_since_utc"])
+        if now - reference >= dt.timedelta(hours=threshold):
+            shown_time = f"<t:{int(reference.timestamp())}:f>"
+            detail = f"letzter Erfolg {shown_time}" if last_success else f"seit {shown_time} nie erfolgreich"
+            lines.append(f"{name} · mindestens {threshold:g} h ohne Erfolg · {detail}")
+            outages.append(status)
+    if not lines:
+        return True
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    if not notify_discord(client, webhook, lines, title="**Fast Radar · Quellenalarm**"):
+        return False
+    for status in outages:
+        status["outage_alerted"] = True
     return True
 
 
@@ -241,6 +286,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--probe", action="store_true", help="read live feeds without writing state")
     mode.add_argument("--notify", action="store_true", help="notify from the current run's local signal file")
+    mode.add_argument("--notify-source-health", action="store_true", help="send pending source outage alerts")
     mode.add_argument("--test-discord", action="store_true", help="send a labeled test message")
     parser.add_argument("--state", type=Path, default=ROOT / "state.json")
     args = parser.parse_args()
@@ -256,7 +302,13 @@ def main():
     if state.get("initialized") is True:
         # Legacy checkpoints used unscoped IDs and a global baseline flag.
         state = {}
-    results, errors = scan(client, config, state, dt.datetime.now(UTC), args.probe)
+    now = dt.datetime.now(UTC)
+    if args.notify_source_health:
+        if not notify_source_health(client, config, state, now):
+            return 1
+        save(args.state, state)
+        return 0
+    results, errors = scan(client, config, state, now, args.probe)
     if not args.probe:
         save(args.state, state)
         save(ROOT / "new_signals.json", results)
