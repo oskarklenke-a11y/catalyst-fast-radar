@@ -1,6 +1,10 @@
 {
   "threshold": 62,
   "max_age_hours": 36,
+  "source_outage_hours": {
+    "default": 2,
+    "USAspending": 26
+  },
   "companies": {
     "NVDA": {
       "cik": "1045810",
