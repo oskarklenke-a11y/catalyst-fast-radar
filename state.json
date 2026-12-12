@@ -36,37 +36,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_success_utc": "2026-12-12T02:20:16.369863+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_attempt_utc": "2026-12-12T02:20:16.369863+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_success_utc": "2026-12-12T02:20:16.369863+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_attempt_utc": "2026-12-12T02:20:16.369863+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_success_utc": "2026-12-12T02:20:16.369863+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_attempt_utc": "2026-12-12T02:20:16.369863+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_success_utc": "2026-12-12T02:20:16.369863+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_attempt_utc": "2026-12-12T02:20:16.369863+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_success_utc": "2026-12-12T02:20:16.369863+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-12T02:15:16.412185+00:00",
+      "last_attempt_utc": "2026-12-12T02:20:16.369863+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
