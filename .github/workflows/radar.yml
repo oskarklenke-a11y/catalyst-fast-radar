@@ -10,6 +10,13 @@ on:
         description: Eine gekennzeichnete Testnachricht an Discord senden
         type: boolean
         default: false
+      discord_test_kind:
+        description: Art der Discord-Testnachricht
+        type: choice
+        options:
+          - source
+          - market
+        default: source
       test_handoff:
         description: Übergabe an ChatGPT ohne Marktsignal testen
         type: boolean
@@ -33,7 +40,8 @@ jobs:
         if: inputs.test_discord == true && inputs.test_handoff != true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python3 radar.py --test-discord
+          DISCORD_TEST_KIND: ${{ inputs.discord_test_kind }}
+        run: python3 radar.py --test-discord "${DISCORD_TEST_KIND:-source}"
       - name: Live-Quellen prüfen
         if: inputs.test_handoff != true && inputs.test_discord != true && inputs.probe == true
         env:
