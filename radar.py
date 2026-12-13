@@ -10,7 +10,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from sources import Client, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
+from sources import Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
 
 ROOT = Path(__file__).resolve().parent
 RULES = (
@@ -287,11 +287,20 @@ def main():
     mode.add_argument("--probe", action="store_true", help="read live feeds without writing state")
     mode.add_argument("--notify", action="store_true", help="notify from the current run's local signal file")
     mode.add_argument("--notify-source-health", action="store_true", help="send pending source outage alerts")
-    mode.add_argument("--test-discord", action="store_true", help="send a labeled test message")
+    mode.add_argument("--test-discord", nargs="?", const="source", choices=("source", "market"),
+                      help="send a labeled source-outage or market-alert simulation")
     parser.add_argument("--state", type=Path, default=ROOT / "state.json")
     args = parser.parse_args()
     client = Client()
-    if args.test_discord:
+    if args.test_discord == "market":
+        now = dt.datetime.now(UTC)
+        example = Event("IR", 22, "simulation", "Announces strategic partnership", "", "", now)
+        signal = {"ticker": "FIKTIV", **assess(example, {}, now)}
+        webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+        delivered = notify_discord(client, webhook, [signal_line(signal)],
+                                   title="**Fast Radar · PROBE-TREFFER (FIKTIV)**")
+        return 0 if delivered else 1
+    if args.test_discord == "source":
         now = dt.datetime.now(UTC)
         last_success = (now - dt.timedelta(hours=3)).isoformat()
         simulated = {"source_health": {"TESTQUELLE (simulierter Ausfall)": {
