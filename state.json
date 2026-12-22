@@ -23,9 +23,12 @@
     "0b33363086d53f06e845eb761d9fe9994c0e69a463f0d0e560f9ab03ca20fb93": "2026-12-11T22:10:16.240241+00:00",
     "8a9574cd15335de3d8da2b9805e2bc129838295dff0bf8e6d1039f2de0bf7578": "2026-12-15T21:15:20.729265+00:00",
     "f705abae1456cc227e1826d12c1d1295caa61331ab21ba622fd5fc8ace38557f": "2026-12-16T22:05:18.835199+00:00",
-    "b3c07174ffd937733a2aaa7e7e8b9bf62a874839bb66172d3a70a443b32f637b": "2026-12-21T18:10:20.728135+00:00"
+    "b3c07174ffd937733a2aaa7e7e8b9bf62a874839bb66172d3a70a443b32f637b": "2026-12-21T18:10:20.728135+00:00",
+    "a30525f9b802f6a6743459241a59603f7389db4264269ced3e90947c0417f454": "2026-12-22T13:10:19.802824+00:00"
   },
-  "correlations": {},
+  "correlations": {
+    "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00"
+  },
   "initialized": [
     "nvidia-ir",
     "USAspending",
@@ -34,42 +37,62 @@
     "SEC_4",
     "businesswire-tech"
   ],
-  "signals": [],
+  "signals": [
+    {
+      "id": "a30525f9b802f6a6743459241a59603f7389db4264269ced3e90947c0417f454",
+      "ticker": "NVDA",
+      "source": "Newswire",
+      "published": "2026-12-22T13:00:00+00:00",
+      "detected_utc": "2026-12-22T13:10:19.802824+00:00",
+      "category": "partnership",
+      "status": "Frühindikator",
+      "score": 74,
+      "components": {
+        "event": 40,
+        "freshness": 20,
+        "source": 14,
+        "materiality": 0,
+        "penalty": 0
+      },
+      "amount_to_market_cap": null,
+      "priced_in": "unbekannt"
+    }
+  ],
   "awards_checked": "2026-12-22",
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_success_utc": "2026-12-22T13:10:19.802824+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_attempt_utc": "2026-12-22T13:10:19.802824+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_success_utc": "2026-12-22T13:10:19.802824+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_attempt_utc": "2026-12-22T13:10:19.802824+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_success_utc": "2026-12-22T13:10:19.802824+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_attempt_utc": "2026-12-22T13:10:19.802824+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_success_utc": "2026-12-22T13:10:19.802824+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_attempt_utc": "2026-12-22T13:10:19.802824+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_success_utc": "2026-12-22T13:10:19.802824+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-22T13:05:34.005481+00:00",
+      "last_attempt_utc": "2026-12-22T13:10:19.802824+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
