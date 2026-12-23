@@ -67,6 +67,17 @@ class Client:
         self.blocked = set()
 
     def get(self, url, body=None, max_bytes=4_000_000):
+        try:
+            return self._request(url, body, max_bytes)
+        except SourceError as exc:
+            # Retry a transient SEC read once, never a POST or HTTP rejection.
+            if (str(exc) != "connection failed" or body is not None
+                    or urllib.parse.urlsplit(url).hostname != SEC):
+                raise
+            time.sleep(2)
+            return self._request(url, body, max_bytes)
+
+    def _request(self, url, body, max_bytes):
         parsed = urllib.parse.urlsplit(url)
         host = parsed.hostname
         if parsed.scheme != "https" or not host or parsed.username or parsed.password:
