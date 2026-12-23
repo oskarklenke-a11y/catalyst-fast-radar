@@ -136,7 +136,22 @@ def scan(client, config, state, now, probe=False):
             for name, _ in feeds
         }
         state["source_health"] = health
+    day = now.date().isoformat()
+    if not probe:
+        stats = state.setdefault("daily_counts", {})
+        for old in sorted(set(stats) | {day})[:-30]:
+            stats.pop(old, None)
+        rejected = state.setdefault("rejections", [])
     for name, load in feeds:
+        if not probe:
+            counts = stats.setdefault(day, {}).setdefault(name, {})
+            def count(reason):
+                counts[reason] = counts.get(reason, 0) + 1
+            def reject(reason, score=None):
+                count(reason)
+                rejected.append(dict(id=key, ticker=ticker, reason=reason,
+                                     score=score, feed=name, utc=now.isoformat()))
+                del rejected[:-500]
         status = health.get(name)
         if (name == "USAspending" and status and status["last_success_utc"]
                 and state.get("awards_checked") == now.date().isoformat()):
@@ -148,42 +163,60 @@ def scan(client, config, state, now, probe=False):
             events = list(load())
         except (SourceError, ValueError, TypeError, ET.ParseError, KeyError) as error:
             reason = str(error) if isinstance(error, SourceError) else type(error).__name__
+            if not probe:
+                count("source_error")
             errors.append(name)
             print(f"{name}: {reason}")
             continue
         print(f"{name}: {len(events)} entries")
         if probe:
             continue
+        count("polls")
         is_first = name not in initialized
         for event in events:
             key = identity(event)
             ticker = ticker_for(event, companies)
             age = (now - event.published).total_seconds() / 3600
-            if key in seen or not ticker or not -0.25 <= age <= config["max_age_hours"]:
+            count("entries")
+            if not ticker:
+                count("unmatched")
+                continue
+            if key in seen:
+                count("repeat")
+                continue
+            if not -0.25 <= age <= config["max_age_hours"]:
+                count("outside_window")
                 continue
             if event.kind == "4" and not is_first:
                 try:
                     if not insider_purchase(client, event):
+                        reject("not_purchase")
                         seen[key] = now.isoformat()
                         continue
                     if event.ticker != ticker:
+                        reject("ticker_mismatch")
                         seen[key] = now.isoformat()
                         continue
                 except (SourceError, ValueError, ET.ParseError):
+                    count("detail_error")
                     if name not in errors:
                         errors.append(name)
                     continue
             seen[key] = now.isoformat()
             result = assess(event, companies[ticker], now)
             if is_first or not result or result["score"] < config["threshold"]:
+                reject("baseline" if is_first else "no_rule" if not result else "below_threshold",
+                       result["score"] if result else None)
                 continue
             fingerprint = correlate(event, result, ticker)
             if fingerprint in recent:
+                reject("correlated")
                 continue
             recent[fingerprint] = now.isoformat()
             row = dict(id=key, ticker=ticker, source=event.source, published=event.published.isoformat(),
                        detected_utc=now.isoformat(), **result)
             # Store only allowlisted corporate symbols and structured fields in public history.
+            count("qualified")
             history.append(row)
             results.append(row)
         if is_first:
