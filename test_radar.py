@@ -193,5 +193,33 @@ class DiscordTest(unittest.TestCase):
         self.assertNotIn(self.webhook, str(output.mock_calls))
 
 
+import unittest,json
+from unittest.mock import patch,Mock
+from sources import Client,SourceError,Event,UTC
+from radar import scan
+import datetime as dt
+from pathlib import Path
+class Checks(unittest.TestCase):
+ def test_retry(self):
+  c=Client()
+  with patch("sources.time.sleep"),patch.object(c,"_request",side_effect=[SourceError("connection failed"),b"ok"]) as m:
+   self.assertEqual(c.get("https://www.sec.gov/test"),b"ok")
+   self.assertEqual(m.call_count,2)
+  with patch.object(c,"_request",side_effect=SourceError("HTTP 429")) as m:
+   with self.assertRaises(SourceError): c.get("https://www.sec.gov/test")
+   self.assertEqual(m.call_count,1)
+ def test_record(self):
+  now=dt.datetime.now(UTC)
+  config=json.loads(Path("config.json").read_text())
+  config["feeds"]=[]
+  state={"initialized":["SEC_8-K"]}
+  ev=Event("SEC",22,"x","private text","","https://www.sec.gov/Archives/edgar/data/748268/x",now)
+  with patch("radar.FEEDS",{"8-K":"test"}),patch("radar.feed_events",return_value=[ev]),patch("radar.load_awards",return_value=[]):
+   for _ in range(2): scan(Mock(),config,state,now)
+   self.assertEqual(len(state["rejections"]),1)
+   self.assertEqual(state["rejections"][0]["ticker"],"RCAT")
+   self.assertNotIn("private text",json.dumps(state))
+   self.assertEqual(state["daily_counts"][now.date().isoformat()]["SEC_8-K"]["repeat"],1)
+
 if __name__ == "__main__":
     unittest.main()
