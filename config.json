@@ -47,6 +47,94 @@
         "MODERNA US, INC."
       ],
       "market_cap_usd": null
+    },
+    "RCAT": {
+      "cik": "748268",
+      "aliases": [
+        "Red Cat Holdings"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "ONDS": {
+      "cik": "1646188",
+      "aliases": [
+        "Ondas Holdings"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "RKLB": {
+      "cik": "1819994",
+      "aliases": [
+        "Rocket Lab"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "ASTS": {
+      "cik": "1780312",
+      "aliases": [
+        "AST SpaceMobile"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "IONQ": {
+      "cik": "1824920",
+      "aliases": [
+        "IonQ"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "RGTI": {
+      "cik": "1838359",
+      "aliases": [
+        "Rigetti Computing"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "PDSB": {
+      "cik": "1472091",
+      "aliases": [
+        "PDS Biotechnology"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "FCEL": {
+      "cik": "886128",
+      "aliases": [
+        "FuelCell Energy"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "VUZI": {
+      "cik": "1463972",
+      "aliases": [
+        "Vuzix"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "PLTR": {
+      "cik": "1321655",
+      "aliases": [
+        "Palantir Technologies"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
+    },
+    "AVAV": {
+      "cik": "1368622",
+      "aliases": [
+        "AeroVironment"
+      ],
+      "award_names": [],
+      "market_cap_usd": null
     }
   },
   "feeds": [
