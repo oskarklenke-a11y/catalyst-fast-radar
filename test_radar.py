@@ -310,5 +310,85 @@ class AcceptanceTest(unittest.TestCase):
         self.assertEqual(self.state["rejections"][0]["accession"], self.accession)
 
 
+class UniverseTests(unittest.TestCase):
+    def test_independent_issuers(self):
+        from collections import Counter
+        companies = CONFIG["companies"]
+        self.assertEqual(len(companies), 125)
+        self.assertEqual(len({co["cik"] for co in companies.values()}), 125)
+        self.assertEqual(Counter(co["group"] for co in companies.values()),
+                         dict(defense=25, ai=20, biotech=20, energy=15,
+                              quantum=10, space=10, minerals=10, turnaround=15))
+        for t, co in companies.items():
+            self.assertTrue(co["aliases"])
+            self.assertEqual(co["quote_symbol"].split(":")[-1], t)
+            entry = Event("SEC", 22, "key", "", "", "https://www.sec.gov/Archives/edgar/data/"
+                          + co["cik"] + "/fixture", NOW)
+            self.assertEqual(ticker_for(entry, companies), t)
+        self.assertEqual(CONFIG["threshold"], 62)
+
+    def test_drift_and_missing_directory(self):
+        from sources import audit_directory, SEC_DIRECTORY
+        rows = [[t, v["cik"], v["exchange"]] for t, v in CONFIG["companies"].items()]
+        data = {"fields": ["ticker", "cik", "exchange"], "data": rows}
+        state = {}
+        def audit(days):
+            audit_directory(Fake({SEC_DIRECTORY: json.dumps(data).encode()}), CONFIG,
+                            state, NOW + dt.timedelta(days=days))
+        audit(0)
+        self.assertEqual(state["universe"]["verified"], 125)
+        rows[0][1] = "123"
+        audit(1)
+        self.assertEqual(state["universe"]["paused"], [rows[0][0]])
+        data["data"] = []
+        audit(2)
+        self.assertEqual(state["universe"]["status"], "unavailable")
+        self.assertEqual(state["universe"]["paused"], [rows[0][0]])
+
+    def test_cutover(self):
+        from sources import timestamp
+        cut = timestamp(CONFIG["universe"]["enabled_from"])
+        first = Event("Newswire", 14, "x", "Intuitive Machines awarded contract",
+                      "", "https://example.com/a", cut - dt.timedelta(minutes=1))
+        second = Event("Newswire", 14, "y", "Intuitive Machines awarded contract",
+                       "", "https://example.com/b", cut)
+        with patch("radar.FEEDS", {}), patch("radar.load_awards", return_value=[]), \
+                patch("radar.feed_events", return_value=[first, second]):
+            cfg = dict(CONFIG, feeds=[dict(id="sample", source="Newswire", url=URL)])
+            state = {"initialized":["sample"]}
+            hits, _ = scan(Mock(), cfg, state, cut)
+            self.assertEqual([x["ticker"] for x in hits], ["LUNR"])
+            self.assertEqual(hits[0]["published"], cut.isoformat())
+
+    def test_ownership_context(self):
+        from sources import position_change
+        import xml.etree.ElementTree as ET
+        xml = """<ownershipDocument><reportingOwner/><nonDerivativeTransaction>
+        <transactionAmounts><transactionShares><value>100</value></transactionShares></transactionAmounts>
+        <postTransactionAmounts><sharesOwnedFollowingTransaction><value>500</value>
+        </sharesOwnedFollowingTransaction></postTransactionAmounts>
+        <ownershipNature><directOrIndirectOwnership><value>D</value></directOrIndirectOwnership></ownershipNature>
+        </nonDerivativeTransaction></ownershipDocument>"""
+        def evaluate(body):
+            root = ET.fromstring(body)
+            return position_change(root, root.find("nonDerivativeTransaction"))
+        self.assertEqual(evaluate(xml)["increase_pct"], 25)
+        self.assertEqual(evaluate(xml.replace("500", "100"))["basis"], "zero_prior_direct")
+        for changed in [xml.replace("500", "10"), xml.replace("500", "NaN"),
+                        xml.replace(">D<", ">I<"), xml.replace("500", "500<footnoteId/>"),
+                        xml.replace("<reportingOwner/>", "<reportingOwner/>"*2)]:
+            # SEC footnoteId is a sibling of value.
+            changed = changed.replace("500<footnoteId/></value>", "500</value><footnoteId/>")
+            self.assertEqual(evaluate(changed), {"basis":"unknown"})
+
+    def test_recipient_not_substring(self):
+        from sources import AWARDS
+        rows = [{"Recipient Name": n, "generated_internal_id": str(i),
+                 "Start Date":"2026-12-29", "Award Amount":10000000}
+                for i,n in enumerate(["Unusual Machines Inc", "Unusual Machines Inc Partners LLC"])]
+        result = load_awards(Fake({AWARDS: json.dumps({"results":rows}).encode()}), NOW, CONFIG["companies"])
+        self.assertEqual([row.ticker for row in result], ["UMAC"])
+
+
 if __name__ == "__main__":
     unittest.main()
