@@ -29,7 +29,8 @@
     "b0eb15c0673a186ada70a11d7930b7869f30bfdd7b4317b17a213264403a99ad": "2026-12-28T21:50:19.805957+00:00",
     "43168cf6b0ccf894845ca4070c321908d5ac46c14732b3654225f817b4a8f9b8": "2026-12-28T21:50:19.805957+00:00",
     "1d5d5ec37db47ae1298dd857b5590f5936d45265fdf8dcacf2290fec4bfe9589": "2026-12-29T02:10:30.103746+00:00",
-    "a8a877ee09bc7b4374cd09d51184e21730150594861cdecfc2e08f93cb6a5996": "2026-12-29T13:15:20.783994+00:00"
+    "a8a877ee09bc7b4374cd09d51184e21730150594861cdecfc2e08f93cb6a5996": "2026-12-29T13:15:20.783994+00:00",
+    "92dfea1a9e2e39f624ceb783863944755793b8871a2d5c6a87f02ac7057a0b12": "2026-12-29T21:15:19.591710+00:00"
   },
   "correlations": {
     "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00"
@@ -67,37 +68,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_success_utc": "2026-12-29T21:15:19.591710+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_attempt_utc": "2026-12-29T21:15:19.591710+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_success_utc": "2026-12-29T21:15:19.591710+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_attempt_utc": "2026-12-29T21:15:19.591710+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_success_utc": "2026-12-29T21:15:19.591710+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_attempt_utc": "2026-12-29T21:15:19.591710+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_success_utc": "2026-12-29T21:15:19.591710+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_attempt_utc": "2026-12-29T21:15:19.591710+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_success_utc": "2026-12-29T21:15:19.591710+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T21:10:21.566629+00:00",
+      "last_attempt_utc": "2026-12-29T21:15:19.591710+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -294,38 +295,38 @@
     },
     "2026-12-29": {
       "SEC_8-K": {
-        "polls": 250,
-        "entries": 25000,
-        "unmatched": 24806,
+        "polls": 251,
+        "entries": 25100,
+        "unmatched": 24904,
         "source_error": 1,
         "no_rule": 1,
-        "repeat": 95,
-        "pre_activation": 98
+        "repeat": 96,
+        "pre_activation": 99
       },
       "SEC_6-K": {
-        "polls": 249,
-        "entries": 24900,
-        "unmatched": 24863,
+        "polls": 250,
+        "entries": 25000,
+        "unmatched": 24962,
         "source_error": 2,
-        "pre_activation": 37
+        "pre_activation": 38
       },
       "SEC_4": {
-        "polls": 249,
-        "entries": 24900,
-        "unmatched": 24761,
-        "not_purchase": 1,
+        "polls": 250,
+        "entries": 25000,
+        "unmatched": 24860,
+        "not_purchase": 2,
         "repeat": 138,
         "source_error": 2
       },
       "nvidia-ir": {
-        "polls": 251,
-        "entries": 5020,
-        "outside_window": 5020
+        "polls": 252,
+        "entries": 5040,
+        "outside_window": 5040
       },
       "businesswire-tech": {
-        "polls": 251,
-        "entries": 9175,
-        "unmatched": 9175
+        "polls": 252,
+        "entries": 9206,
+        "unmatched": 9206
       },
       "USAspending": {
         "source_error": 1,
@@ -373,6 +374,15 @@
       "score": null,
       "feed": "SEC_8-K",
       "utc": "2026-12-29T13:15:20.783994+00:00"
+    },
+    {
+      "id": "92dfea1a9e2e39f624ceb783863944755793b8871a2d5c6a87f02ac7057a0b12",
+      "ticker": "GLXY",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-29T21:15:19.591710+00:00",
+      "accession": "0002052994-26-000007"
     }
   ],
   "detail_retries": {},
