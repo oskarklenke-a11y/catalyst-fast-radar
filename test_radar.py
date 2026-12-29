@@ -221,5 +221,94 @@ class Checks(unittest.TestCase):
    self.assertNotIn("private text",json.dumps(state))
    self.assertEqual(state["daily_counts"][now.date().isoformat()]["SEC_8-K"]["repeat"],1)
 
+class AcceptanceTest(unittest.TestCase):
+    accession = "0001104659-26-141165"
+    directory = "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/"
+    index = directory + accession + "-index.htm"
+    exhibit = directory + "release.htm"
+    feed = f"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>8-K - Rigetti Computing</title><link href="{index}"/>
+          <updated>2026-12-09T11:55:00Z</updated>
+          <summary>Item 7.01, Item 8.01 and Item 9.01</summary>
+          </entry></feed>""".encode()
+    table = b'<table><tr><td>8-K</td></tr><tr><td><a href="release.htm">release.htm</a></td><td>EX-99.1</td></tr></table>'
+
+    def setUp(self):
+        self.state = {"initialized": ["SEC_8-K"]}
+        self.client = Fake({"feed": self.feed, self.index: self.table, self.exhibit:
+                            b"<p>Today we announced the successful installation and "
+                            b"<b>customer acceptance</b> of a test system.</p>"})
+        self.client.get = Mock(wraps=self.client.get)
+
+    def poll(self):
+        with patch("radar.FEEDS", {"8-K": "feed"}), patch("radar.load_awards", return_value=[]):
+            return scan(self.client, dict(CONFIG, feeds=[]), self.state, NOW)[0]
+
+    def test_release_and_marker(self):
+        from handoff import build_marker
+        hit, = self.poll()
+        self.assertEqual(hit["id"], "a8a877ee09bc7b4374cd09d51184e21730150594861cdecfc2e08f93cb6a5996")
+        self.assertEqual(hit["accession"], self.accession)
+        self.assertEqual(hit["category"], "customer_acceptance")
+        self.assertEqual(hit["status"], "Frühindikator")
+        self.assertEqual(hit["ticker"], "RGTI")
+        self.assertEqual(self.poll(), [])
+        self.assertEqual(self.client.get.call_count, 4)
+        marker = build_marker(self.state, {"schema": 1, "signals": []}, "a"*40)
+        self.assertEqual(marker["signals"], [hit["id"]])
+        self.assertIsNone(build_marker(self.state, marker, "b"*40))
+        self.assertNotIn("test system", json.dumps(self.state))
+        self.assertNotIn(self.directory, json.dumps(self.state))
+
+    def test_ordinary_or_conditional(self):
+        for phrase in ("Today we expect successful customer acceptance in Q4",
+                       "Customer acceptance is not complete",
+                       "The company has not received customer acceptance",
+                       "Customer acceptance was delayed",
+                       "Today we announced successful customer acceptance is pending",
+                       "Today we announced successful customer acceptance was revoked",
+                       "Revenue guidance was reaffirmed", "Item 8.01 only",
+                       "Today we announced successful customer acceptance tests are planned"):
+            with self.subTest(phrase=phrase):
+                self.state = {"initialized": ["SEC_8-K"]}
+                self.client.data[self.exhibit] = phrase.encode()
+                self.assertFalse(self.poll())
+                self.assertEqual(self.state["rejections"][0]["reason"], "no_rule")
+
+    def test_protect_domain_and_retry(self):
+        for url in (b"https://example.org/release.htm", b"../other.htm"):
+            self.client.data[self.index] = self.table.replace(b"release.htm", url)
+            self.assertFalse(self.poll())
+            self.assertFalse(self.state["seen"])
+        self.assertEqual(self.client.get.call_count, 4)
+        self.client.data[self.index] = self.table
+        self.assertEqual(len(self.poll()), 1)
+        self.assertFalse(self.state["detail_retries"])
+
+    def test_temporary_and_permanent_failure(self):
+        self.client.data[self.exhibit] = SourceError("HTTP 429")
+        for _ in range(4):
+            self.assertFalse(self.poll())
+        rejection, = self.state["rejections"]
+        self.assertEqual(rejection["reason"], "detail_unavailable")
+        self.assertEqual(rejection["accession"], self.accession)
+        self.assertEqual(self.client.get.call_count, 10)
+
+    def test_baseline_and_risk(self):
+        self.state = {}
+        self.assertFalse(self.poll())
+        self.assertEqual(self.client.get.call_count, 1)
+        self.state = {"initialized": ["SEC_8-K"]}
+        self.client.data["feed"] = self.feed.replace(b"7.01", b"3.01")
+        self.assertEqual(self.poll()[0]["status"], "Risikowarnung")
+        self.assertEqual(self.client.get.call_count, 2)
+
+    def test_no_exhibit(self):
+        self.client.data[self.index] = b"<tr><td>8-K</td></tr>"
+        self.assertFalse(self.poll())
+        self.assertEqual(self.client.get.call_count, 2)
+        self.assertEqual(self.state["rejections"][0]["accession"], self.accession)
+
+
 if __name__ == "__main__":
     unittest.main()
