@@ -244,6 +244,26 @@ class AcceptanceTest(unittest.TestCase):
         with patch("radar.FEEDS", {"8-K": "feed"}), patch("radar.load_awards", return_value=[]):
             return scan(self.client, dict(CONFIG, feeds=[]), self.state, NOW)[0]
 
+    def test_financial_obligation_is_review_only(self):
+        self.client.data["feed"] = self.feed.replace(b"Item 8.01", b"Item 2.03")
+        self.client.data[self.exhibit] = b"Company reported a financing update."
+        self.assertEqual(self.poll(), [])
+        reject, = self.state["rejections"]
+        self.assertEqual(reject["items"], ["2.03", "7.01", "9.01"])
+        self.assertEqual(reject["accession"], self.accession)
+        self.assertEqual(reject["reason"], "no_rule")
+
+    def test_six_k_reference_without_further_reads(self):
+        self.client.data["feed"] = self.feed.replace(b"8-K -", b"6-K -")
+        self.state["initialized"] = ["SEC_6-K"]
+        with patch("radar.FEEDS", {"6-K": "feed"}), patch("radar.load_awards", return_value=[]):
+            results, errors = scan(self.client, dict(CONFIG, feeds=[]), self.state, NOW)
+        self.assertEqual((results, errors), ([], []))
+        self.assertEqual(self.client.get.call_count, 1)
+        reject, = self.state["rejections"]
+        self.assertEqual(reject["accession"], self.accession)
+        self.assertNotIn("items", reject)
+
     def test_release_and_marker(self):
         from handoff import build_marker
         hit, = self.poll()
