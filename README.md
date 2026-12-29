@@ -48,6 +48,13 @@ Nach einem erfolgreichen Radar-Checkpoint aktualisiert der Workflow bei neuen Tr
 
 Die separate ChatGPT-Aufgabe für diesen Pull Request verwendet dessen Commit-Updates, um die Originalquellen der Kandidaten zu prüfen und eine eigene vertiefte Bewertung zu senden. GitHub und ChatGPT können Ereignisse verzögern oder bündeln. Mit **Actions → Fast Radar → Run workflow → Übergabe an ChatGPT ohne Marktsignal testen** prüfst du den Transport mit einer gekennzeichneten Testnachricht. Die Einstellung löst keinen Markt-Scan und keinen Discord-Test aus. Der reguläre stündliche Screener bleibt unabhängig davon aktiv.
 
+## Erweiterung vom 29.12.2026
+
+- Die Ticker, CIKs und Börsengruppen stammen aus dem [SEC-Verzeichnis](https://www.sec.gov/files/company_tickers_exchange.json). Die 15 bisherigen Werte bleiben aktiv. Bei 110 Ergänzungen zählen nur Meldungen ab dem in config.json hinterlegten UTC-Stichtag. Kein rückwirkender Versand. Keine Änderung der Scores.
+- Der Worker prüft die Zuordnung nach dem Scan einmal täglich. Die nächste Runde pausiert bei bestätigten Widersprüchen betroffene Symbole, ohne sie automatisch umzubenennen. Ein unvollständiges Verzeichnis ersetzt keine gültige Zuordnung. Status und Prüfuhrzeit stehen in state.json unter universe. Bei Ausfall erneuter Versuch in der nächsten UTC-Stunde. Nach Änderungen der Liste universe.revision erhöhen und den Stichtag sowie existing prüfen.
+- Meldungen aus einem begrenzten Feed können trotz Aufnahme eines Tickers fehlen. Eine CIK-Zuordnung bestätigt die Identität, keine vollständige Einzelabfrage sämtlicher Filings. Bei Vergaben wird der Empfängername mit hinterlegten juristischen Namen abgeglichen. Nicht einzeln erfasste Tochtergesellschaften können fehlen.
+- Bei eindeutigen einzelnen direkten Form-4-Käufen (P/A) ist ownership.increase_pct der Zuwachs bezogen auf den vorherigen direkten Bestand der gemeldeten Aktienklasse. Bei vorherigem Bestand null wird keine Prozentangabe gemacht. Mehrere Transaktionen, mehrere Meldepflichtige, indirekte oder nicht eindeutige Bestände bleiben ohne Quote. Das Merkmal beeinflusst weder die Punkte noch die Alarmschwelle. Originale, Fußnoten und mögliche Handelspläne gesondert prüfen.
+
 ## Quellen und Abdeckung
 
 | Quelle | Verarbeitung |
@@ -57,7 +64,7 @@ Die separate ChatGPT-Aufgabe für diesen Pull Request verwendet dessen Commit-Up
 | [USAspending](https://api.usaspending.gov/docs/endpoints) | Ein täglicher Abruf der ersten 100 gefilterten Vertragsdatensätze ab 10 Mio. USD. Empfänger werden nur über exakte konfigurierte Firmennamen zugeordnet. Vertragsbeginn und erfasste Auftragssumme können sich vom Zeitpunkt und Umfang einer neuen Vergabe unterscheiden. |
 | [Business Wire Technology RSS](https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFpQWg==) | Öffentliche Technologie-Unternehmensnachrichten. Zuordnung nur, wenn der Titel genau eine konfigurierte Firma erkennen lässt. Feed-Texte werden nur flüchtig verarbeitet. |
 
-Die öffentliche Firmenliste in `config.json` enthält 15 Unternehmen einschließlich RGTI (Stand 29.12.2026). Einträge außerhalb dieser Liste werden verworfen. Ergänze weitere Unternehmen mit Ticker, SEC-CIK und eindeutigen öffentlichen Firmennamen. Stelle bei zusätzlichen Feeds sicher, dass deren Bedingungen die geplante Abruffrequenz und Verarbeitung zulassen.
+Die öffentliche Firmenliste in `config.json` enthält 125 verschiedene Emittenten in acht Recherchegruppen (Stand 29.12.2026). Die Gruppen sind keine Anlageempfehlungen. Einträge außerhalb dieser Liste werden verworfen. Ergänze weitere Unternehmen mit Ticker, SEC-CIK und eindeutigen öffentlichen Firmennamen. Stelle bei zusätzlichen Feeds sicher, dass deren Bedingungen die geplante Abruffrequenz und Verarbeitung zulassen.
 
 Pro Host beginnt höchstens ein Abruf pro Sekunde pro Prozess. Der Client setzt Zeit- und Größenlimits und stoppt für den Rest des Laufs bei HTTP 403, 429, 503 oder einer Fehlerantwort mit Retry-After. Der SEC-Gesamtgrenzwert gilt auch über andere Prozesse und Rechner hinweg. GitHub serialisiert geplante und manuelle Scans über dieselbe Concurrency-Gruppe. Andere erfolgreiche Quellen werden bei Teilausfällen weiterverarbeitet. Das Workflow-Ergebnis weist auf Teilausfälle hin.
 
