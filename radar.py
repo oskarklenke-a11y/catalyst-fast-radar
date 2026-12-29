@@ -8,9 +8,10 @@ import re
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
-from sources import Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
+from sources import clean, Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
 
 ROOT = Path(__file__).resolve().parent
 RULES = (
@@ -52,7 +53,106 @@ def ticker_for(event, companies):
     return matches[0] if len(matches) == 1 else ""
 
 
-def assess(event, company, now):
+# 8-K metadata often contains only generic item codes. A completed customer
+# acceptance is a lead for independent review, never a new order or a fill.
+_ACCEPTED = re.compile(
+    r"\b(?:successful(?:ly)? (?:installation and )?customer acceptance"
+    r"|(?:completed|achieved|received|obtained|secured) (?:final |formal )?customer acceptance"
+    r"|customer acceptance (?:is |has been |was )?(?:complete|completed|achieved|obtained|received)"
+    r"|customer (?:has )?(?:formally )?accepted (?:the|its|our))\b", re.I)
+_CONDITIONAL = re.compile(
+    r"\b(?:not|no|never|without|pending|if|unless|subject to|upon|assum\w*|expect\w*"
+    r"|anticipat\w*|will|would|may|could|seeks?|plans?|aims?|delay\w*|fail\w*"
+    r"|previously|prior|contingent|depend\w*|await\w*|risk\w*|potential|target\w*"
+    r"|reject\w*|revok\w*|withdraw\w*|revers\w*|cancel\w*|terminat\w*)\b", re.I)
+_INDEX = re.compile(
+    r"https://www\.sec\.gov/Archives/edgar/data/([0-9]+)/([0-9]{18})/"
+    r"([0-9]{10}-[0-9]{2}-[0-9]{6})-index\.html?")
+
+
+def acceptance_lead(text):
+    # Evaluate the claim, not forward-looking boilerplate later in a release.
+    lead = " ".join(text[:12000].split())[:4000]
+    for sentence in re.split(r"(?<=[.!?])\s+", lead):
+        for match in _ACCEPTED.finditer(sentence):
+            before = sentence[:match.start()]
+            after = sentence[match.end():]
+            if _CONDITIONAL.search(before):
+                continue
+            if re.match(r"[\s,:-]+(?:tests?|testing|criteria|process|trials?|phase|deadline)\b", after, re.I):
+                continue
+            if re.search(r"\b(?:not|pending|anticipated|subject to|fail\w*|planned|remain\w*|"
+                         r"revers\w*|revok\w*|withdraw\w*|cancel\w*|delay\w*|reject\w*)\b", after, re.I):
+                continue
+            if re.match(r"\s+(?:is |was )?(?:expected|will|could|may)\b", after, re.I):
+                continue
+            if (re.search(r"\b(?:announced|announces|reports?|confirmed|confirms|today|now|successfully|has been|was|is)\b",
+                          sentence, re.I)
+                    or re.match(r"with customer acceptance complete,", sentence, re.I)):
+                return True
+    return False
+
+
+def filing_id(event, company):
+    if event.source != "SEC" or event.kind != "8-K":
+        return None
+    match = _INDEX.fullmatch(event.url)
+    if (match and int(match[1]) == int(company["cik"])
+            and match[2] == match[3].replace("-", "")):
+        return match[3]
+    return None
+
+
+class FilingTable(HTMLParser):
+    """Collect exhibit links only from a document row labelled EX-99.1."""
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.row = None
+        self.types = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+            self.types = []
+        elif tag == "a" and self.row is not None:
+            self.row.append(dict(attrs).get("href") or "")
+
+    def handle_data(self, data):
+        if self.row is not None:
+            self.types.append(data.strip().upper())
+
+    def handle_endtag(self, tag):
+        if tag == "tr" and self.row is not None:
+            if "EX-99.1" in self.types:
+                self.links.extend(self.row)
+            self.row = None
+
+
+def acceptance_exhibit(client, index_url):
+    table = FilingTable()
+    index = client.get(index_url, max_bytes=600_000).decode("utf-8", "replace")
+    table.feed(index)
+    table.close()
+    if not table.links:
+        if not re.search(r"\b8-K\b", index, re.I) or "EX-99.1" in index.upper():
+            raise SourceError("unreadable filing table")
+        return False
+    directory = index_url.rsplit("/", 1)[0] + "/"
+    urls = {urllib.parse.urljoin(index_url, link) for link in table.links}
+    allowed = [url for url in urls if url.startswith(directory)
+               and re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:html?|txt)", url[len(directory):], re.I)]
+    if len(allowed) != 1:
+        raise SourceError("ambiguous exhibit")
+    body = client.get(allowed[0], max_bytes=2_000_000).decode("utf-8", "replace")
+    body = re.sub(r"<(script|style|head)\b[^>]*>.*?</\1\s*>", " ", body, flags=re.I | re.S)
+    plain = clean(body)
+    if not plain or "Request Rate Threshold Exceeded" in plain:
+        raise SourceError("unreadable exhibit")
+    return acceptance_lead(plain)
+
+
+def assess(event, company, now, *, acceptance=False):
     text = event.title + " " + event.description
     age = max(0, (now - event.published).total_seconds() / 3600)
     uncertain = bool(re.search(UNCERTAIN, text, re.I))
@@ -60,6 +160,8 @@ def assess(event, company, now):
                if re.search(rule, text, re.I)]
     if re.search(NEGATED, text, re.I):
         matches = [match for match in matches if match[0] not in ("clinical", "fda_approval")]
+    if acceptance or (not matches and event.source in ("IR", "Newswire") and acceptance_lead(text)):
+        matches.append(("customer_acceptance", 40, False))
     if event.kind == "award":
         matches = [("award", 44, False)]
     if event.kind == "purchase":
@@ -77,7 +179,7 @@ def assess(event, company, now):
     penalty = 15 if uncertain else 0
     item_only = event.source == "SEC" and event.kind != "purchase"
     status = ("Risikowarnung" if risk else "Bestätigter Katalysator"
-              if event.source in ("IR", "SEC") and not (uncertain or item_only)
+              if event.source in ("IR", "SEC") and not (uncertain or item_only or label == "customer_acceptance")
               else "Frühindikator")
     parts = dict(event=impact, freshness=age_points, source=event.trust, materiality=size, penalty=-penalty)
     return dict(category=label, status=status, score=max(0, min(100, sum(parts.values()))),
@@ -142,6 +244,12 @@ def scan(client, config, state, now, probe=False):
         for old in sorted(set(stats) | {day})[:-30]:
             stats.pop(old, None)
         rejected = state.setdefault("rejections", [])
+    detail_budget = 3  # at most three filing pairs per run
+    if not probe:
+        retries = state.setdefault("detail_retries", {})
+        for old in list(retries):
+            if timestamp(retries[old]["last"]) < now - dt.timedelta(hours=config["max_age_hours"]):
+                del retries[old]
     for name, load in feeds:
         if not probe:
             counts = stats.setdefault(day, {}).setdefault(name, {})
@@ -150,7 +258,7 @@ def scan(client, config, state, now, probe=False):
             def reject(reason, score=None):
                 count(reason)
                 rejected.append(dict(id=key, ticker=ticker, reason=reason,
-                                     score=score, feed=name, utc=now.isoformat()))
+                                     score=score, feed=name, utc=now.isoformat(), **references))
                 del rejected[:-500]
         status = health.get(name)
         if (name == "USAspending" and status and status["last_success_utc"]
@@ -185,8 +293,11 @@ def scan(client, config, state, now, probe=False):
                 count("repeat")
                 continue
             if not -0.25 <= age <= config["max_age_hours"]:
+                retries.pop(key, None)
                 count("outside_window")
                 continue
+            accession = filing_id(event, companies[ticker])
+            references = {"accession": accession} if accession else {}
             if event.kind == "4" and not is_first:
                 try:
                     if not insider_purchase(client, event):
@@ -202,8 +313,32 @@ def scan(client, config, state, now, probe=False):
                     if name not in errors:
                         errors.append(name)
                     continue
-            seen[key] = now.isoformat()
             result = assess(event, companies[ticker], now)
+            if accession and not is_first and result is None:
+                if not detail_budget:
+                    count("detail_deferred")
+                    # Provide a reference for hourly review even if the feed rolls over.
+                    retries[key] = dict(tries=retries.get(key, {}).get("tries", 0),
+                                        last=now.isoformat(), ticker=ticker, accession=accession)
+                    continue
+                detail_budget -= 1
+                try:
+                    if acceptance_exhibit(client, event.url):
+                        result = assess(event, companies[ticker], now, acceptance=True)
+                    count("detail_checked")
+                except (SourceError, ValueError, AssertionError):
+                    count("detail_error")
+                    tries = retries.get(key, {}).get("tries", 0) + 1
+                    if tries < 3:
+                        retries[key] = dict(tries=tries, last=now.isoformat(),
+                                            ticker=ticker, accession=accession)
+                        continue
+                    reject("detail_unavailable")
+                    seen[key] = now.isoformat()
+                    retries.pop(key, None)
+                    continue
+                retries.pop(key, None)
+            seen[key] = now.isoformat()
             if is_first or not result or result["score"] < config["threshold"]:
                 reject("baseline" if is_first else "no_rule" if not result else "below_threshold",
                        result["score"] if result else None)
@@ -214,7 +349,7 @@ def scan(client, config, state, now, probe=False):
                 continue
             recent[fingerprint] = now.isoformat()
             row = dict(id=key, ticker=ticker, source=event.source, published=event.published.isoformat(),
-                       detected_utc=now.isoformat(), **result)
+                       detected_utc=now.isoformat(), **references, **result)
             # Store only allowlisted corporate symbols and structured fields in public history.
             count("qualified")
             history.append(row)
