@@ -459,6 +459,70 @@ def notify(client, signals):
     return True
 
 
+def index_sample(raw, day, companies):
+    """Fixed sample independent of the live feed, detections and returns."""
+    known = {str(int(row["cik"])): t for t, row in companies.items()}
+    groups = {"listed": {}, "other": {}}
+    header = False
+    valid = False
+    for line in raw.decode("latin-1").splitlines():
+        if line.startswith("CIK|Company Name|Form Type|Date Filed|"):
+            header = True
+            continue
+        fields = line.rstrip().split("|")
+        if not header or len(fields) != 5:
+            continue
+        cik, _, form, date, path = (s.strip() for s in fields)
+        if not re.fullmatch(r"[0-9]{1,10}", cik) or date.replace("-", "") != day.strftime("%Y%m%d"):
+            continue
+        match = re.fullmatch(r"edgar/data/([0-9]{1,10})/([0-9]{10}-[0-9]{2}-[0-9]{6})\.txt", path)
+        if not match or int(cik) != int(match[1]) or not int(cik):
+            continue
+        valid = True
+        if form not in ("8-K", "6-K"):
+            continue
+        accession = match[2]
+        cik = str(int(cik))
+        ticker = known.get(cik)
+        group = groups["listed" if ticker else "other"]
+        group[(cik, accession)] = dict(cik=cik, accession=accession, form=form, ticker=ticker)
+    if not valid:
+        raise ValueError("unverified daily index")
+    result = {"status": "ok"}
+    for label, rows in groups.items():
+        result[label + "_count"] = len(rows)
+        if rows:
+            key = min(rows, key=lambda x: digest(f"{day}:{x[0]}:{x[1]}"))
+            result[label] = rows[key]
+    return result
+
+
+def review_index(client, config, state, now):
+    """One historical SEC daily index per weekday, never a recovered alert."""
+    if not config.get("universe") or now.hour < 12:
+        return
+    day = now.date() - dt.timedelta(days=7)
+    if day.weekday() >= 5:
+        return
+    samples = state.setdefault("review_samples", {})
+    key = day.isoformat()
+    if key in samples:
+        return
+    quarter = (day.month - 1) // 3 + 1
+    url = f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/QTR{quarter}/master.{day:%Y%m%d}.idx"
+    try:
+        raw = client.get(url, max_bytes=8_000_000)
+        sample = index_sample(raw, day, config["companies"])
+    except (SourceError, ValueError, TypeError, KeyError) as exc:
+        # SEC holidays and an unavailable index are not zero-event observations.
+        sample = {"status": "unavailable", "reason": str(exc) if isinstance(exc, SourceError) else "invalid_index"}
+    sample.update(checked_utc=now.isoformat(), revision=config["universe"].get("revision"))
+    samples[key] = sample
+    for old in sorted(samples)[:-30]:
+        del samples[old]
+    print(f"Review sample {day}: {sample['status']}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -506,6 +570,7 @@ def main():
     results, errors = scan(client, config, state, now, args.probe)
     if not args.probe:
         audit_directory(client, config, state, now)
+        review_index(client, config, state, now)
         save(args.state, state)
         save(ROOT / "new_signals.json", results)
         for signal in results:
