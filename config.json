@@ -6,37 +6,652 @@
     "USAspending": 26
   },
   "companies": {
+    "LMT": {
+      "cik": "936468",
+      "aliases": [
+        "LOCKHEED MARTIN"
+      ],
+      "award_names": [
+        "LOCKHEED MARTIN CORPORATION",
+        "LOCKHEED MARTIN CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "LOCKHEED MARTIN CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LMT"
+    },
+    "RTX": {
+      "cik": "101829",
+      "aliases": [
+        "RTX Corporation",
+        "Raytheon",
+        "RTX"
+      ],
+      "award_names": [
+        "RTX CORPORATION",
+        "RAYTHEON COMPANY",
+        "RTX CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "RTX Corp",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:RTX"
+    },
+    "RCAT": {
+      "cik": "748268",
+      "aliases": [
+        "Red Cat Holdings",
+        "Red Cat"
+      ],
+      "award_names": [
+        "RED CAT HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Red Cat Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RCAT"
+    },
+    "ONDS": {
+      "cik": "1646188",
+      "aliases": [
+        "Ondas Holdings",
+        "Ondas",
+        "Ondas Inc"
+      ],
+      "award_names": [
+        "ONDAS INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Ondas Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ONDS"
+    },
+    "VUZI": {
+      "cik": "1463972",
+      "aliases": [
+        "Vuzix"
+      ],
+      "award_names": [
+        "VUZIX CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Vuzix Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:VUZI"
+    },
+    "PLTR": {
+      "cik": "1321655",
+      "aliases": [
+        "Palantir Technologies"
+      ],
+      "award_names": [
+        "PALANTIR TECHNOLOGIES INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Palantir Technologies Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PLTR"
+    },
+    "AVAV": {
+      "cik": "1368622",
+      "aliases": [
+        "AeroVironment"
+      ],
+      "award_names": [
+        "AEROVIRONMENT INC"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "AeroVironment Inc",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:AVAV"
+    },
+    "UMAC": {
+      "cik": "1956955",
+      "aliases": [
+        "Unusual Machines"
+      ],
+      "award_names": [
+        "UNUSUAL MACHINES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Unusual Machines, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSEAMERICAN:UMAC"
+    },
+    "DPRO": {
+      "cik": "1786286",
+      "aliases": [
+        "Draganfly"
+      ],
+      "award_names": [
+        "DRAGANFLY INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Draganfly Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:DPRO"
+    },
+    "KTOS": {
+      "cik": "1069258",
+      "aliases": [
+        "KRATOS DEFENSE & SECURITY SOLUTIONS",
+        "Kratos Defense"
+      ],
+      "award_names": [
+        "KRATOS DEFENSE & SECURITY SOLUTIONS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:KTOS"
+    },
+    "VVX": {
+      "cik": "1601548",
+      "aliases": [
+        "V2X, Inc",
+        "V2X Inc"
+      ],
+      "award_names": [
+        "V2X, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "V2X, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:VVX"
+    },
+    "MRCY": {
+      "cik": "1049521",
+      "aliases": [
+        "MERCURY SYSTEMS"
+      ],
+      "award_names": [
+        "MERCURY SYSTEMS INC"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "MERCURY SYSTEMS INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:MRCY"
+    },
+    "BBAI": {
+      "cik": "1836981",
+      "aliases": [
+        "BigBear.ai"
+      ],
+      "award_names": [
+        "BIGBEAR.AI HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "BigBear.ai Holdings, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:BBAI"
+    },
+    "AIRO": {
+      "cik": "1927958",
+      "aliases": [
+        "AIRO Group"
+      ],
+      "award_names": [
+        "AIRO GROUP HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "AIRO Group Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:AIRO"
+    },
+    "UAVS": {
+      "cik": "8504",
+      "aliases": [
+        "AgEagle Aerial Systems"
+      ],
+      "award_names": [
+        "AGEAGLE AERIAL SYSTEMS INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "AgEagle Aerial Systems Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSEAMERICAN:UAVS"
+    },
+    "KOPN": {
+      "cik": "771266",
+      "aliases": [
+        "KOPIN"
+      ],
+      "award_names": [
+        "KOPIN CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "KOPIN CORP",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:KOPN"
+    },
+    "DRS": {
+      "cik": "1833756",
+      "aliases": [
+        "Leonardo DRS"
+      ],
+      "award_names": [
+        "LEONARDO DRS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Leonardo DRS, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:DRS"
+    },
+    "HII": {
+      "cik": "1501585",
+      "aliases": [
+        "HUNTINGTON INGALLS INDUSTRIES",
+        "Huntington Ingalls"
+      ],
+      "award_names": [
+        "HUNTINGTON INGALLS INDUSTRIES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "HUNTINGTON INGALLS INDUSTRIES, INC.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:HII"
+    },
+    "NOC": {
+      "cik": "1133421",
+      "aliases": [
+        "NORTHROP GRUMMAN"
+      ],
+      "award_names": [
+        "NORTHROP GRUMMAN CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "NORTHROP GRUMMAN CORP /DE/",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:NOC"
+    },
+    "LHX": {
+      "cik": "202058",
+      "aliases": [
+        "L3HARRIS TECHNOLOGIES",
+        "L3Harris"
+      ],
+      "award_names": [
+        "L3HARRIS TECHNOLOGIES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "L3HARRIS TECHNOLOGIES, INC./DE/",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LHX"
+    },
+    "LDOS": {
+      "cik": "1336920",
+      "aliases": [
+        "Leidos"
+      ],
+      "award_names": [
+        "LEIDOS HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Leidos Holdings, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LDOS"
+    },
+    "PSN": {
+      "cik": "275880",
+      "aliases": [
+        "PARSONS CORP"
+      ],
+      "award_names": [
+        "PARSONS CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "PARSONS CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:PSN"
+    },
+    "OSIS": {
+      "cik": "1039065",
+      "aliases": [
+        "OSI SYSTEMS"
+      ],
+      "award_names": [
+        "OSI SYSTEMS INC"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "OSI SYSTEMS INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:OSIS"
+    },
+    "KRMN": {
+      "cik": "2040127",
+      "aliases": [
+        "Karman Holdings",
+        "Karman Space"
+      ],
+      "award_names": [
+        "KARMAN HOLDINGS INC."
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "Karman Holdings Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:KRMN"
+    },
+    "CACI": {
+      "cik": "16058",
+      "aliases": [
+        "CACI International"
+      ],
+      "award_names": [
+        "CACI INTERNATIONAL INC"
+      ],
+      "market_cap_usd": null,
+      "group": "defense",
+      "issuer": "CACI INTERNATIONAL INC /DE/",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:CACI"
+    },
     "NVDA": {
       "cik": "1045810",
       "aliases": [
         "NVIDIA"
       ],
       "award_names": [
-        "NVIDIA CORPORATION"
+        "NVIDIA CORPORATION",
+        "NVIDIA CORP"
       ],
-      "market_cap_usd": null
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "NVIDIA CORP",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:NVDA"
     },
-    "LMT": {
-      "cik": "936468",
+    "AMD": {
+      "cik": "2488",
       "aliases": [
-        "Lockheed Martin"
+        "Advanced Micro Devices"
       ],
       "award_names": [
-        "LOCKHEED MARTIN CORPORATION"
+        "ADVANCED MICRO DEVICES INC"
       ],
-      "market_cap_usd": null
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "ADVANCED MICRO DEVICES INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:AMD"
     },
-    "RTX": {
-      "cik": "101829",
+    "INTC": {
+      "cik": "50863",
       "aliases": [
-        "RTX Corporation",
-        "Raytheon"
+        "Intel"
       ],
       "award_names": [
-        "RTX CORPORATION",
-        "RAYTHEON COMPANY"
+        "INTEL CORP"
       ],
-      "market_cap_usd": null
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "INTEL CORP",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:INTC"
+    },
+    "CRWV": {
+      "cik": "1769628",
+      "aliases": [
+        "CoreWeave"
+      ],
+      "award_names": [
+        "COREWEAVE, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "CoreWeave, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CRWV"
+    },
+    "NBIS": {
+      "cik": "1513845",
+      "aliases": [
+        "Nebius Group",
+        "Nebius"
+      ],
+      "award_names": [
+        "NEBIUS GROUP N.V."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Nebius Group N.V.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:NBIS"
+    },
+    "APLD": {
+      "cik": "1144879",
+      "aliases": [
+        "Applied Digital"
+      ],
+      "award_names": [
+        "APPLIED DIGITAL CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Applied Digital Corp.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:APLD"
+    },
+    "IREN": {
+      "cik": "1878848",
+      "aliases": [
+        "IREN Ltd",
+        "IREN Limited"
+      ],
+      "award_names": [
+        "IREN LTD"
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "IREN Ltd",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:IREN"
+    },
+    "CORZ": {
+      "cik": "1839341",
+      "aliases": [
+        "Core Scientific"
+      ],
+      "award_names": [
+        "CORE SCIENTIFIC, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Core Scientific, Inc./tx",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CORZ"
+    },
+    "WULF": {
+      "cik": "1083301",
+      "aliases": [
+        "TERAWULF"
+      ],
+      "award_names": [
+        "TERAWULF INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "TERAWULF INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:WULF"
+    },
+    "HUT": {
+      "cik": "1964789",
+      "aliases": [
+        "Hut 8"
+      ],
+      "award_names": [
+        "HUT 8 CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Hut 8 Corp.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:HUT"
+    },
+    "CLSK": {
+      "cik": "827876",
+      "aliases": [
+        "CLEANSPARK"
+      ],
+      "award_names": [
+        "CLEANSPARK, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "CLEANSPARK, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CLSK"
+    },
+    "CIFR": {
+      "cik": "1819989",
+      "aliases": [
+        "Cipher Digital"
+      ],
+      "award_names": [
+        "CIPHER DIGITAL INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Cipher Digital Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CIFR"
+    },
+    "GLXY": {
+      "cik": "1859392",
+      "aliases": [
+        "Galaxy Digital"
+      ],
+      "award_names": [
+        "GALAXY DIGITAL INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Galaxy Digital Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:GLXY"
+    },
+    "DELL": {
+      "cik": "1571996",
+      "aliases": [
+        "Dell Technologies"
+      ],
+      "award_names": [
+        "DELL TECHNOLOGIES INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Dell Technologies Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:DELL"
+    },
+    "VRT": {
+      "cik": "1674101",
+      "aliases": [
+        "Vertiv"
+      ],
+      "award_names": [
+        "VERTIV HOLDINGS CO"
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Vertiv Holdings Co",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:VRT"
+    },
+    "SMCI": {
+      "cik": "1375365",
+      "aliases": [
+        "Super Micro Computer",
+        "Supermicro"
+      ],
+      "award_names": [
+        "SUPER MICRO COMPUTER, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Super Micro Computer, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:SMCI"
+    },
+    "ANET": {
+      "cik": "1596532",
+      "aliases": [
+        "Arista Networks"
+      ],
+      "award_names": [
+        "ARISTA NETWORKS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Arista Networks, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:ANET"
+    },
+    "ALAB": {
+      "cik": "1736297",
+      "aliases": [
+        "Astera Labs"
+      ],
+      "award_names": [
+        "ASTERA LABS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Astera Labs, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ALAB"
+    },
+    "CRDO": {
+      "cik": "1807794",
+      "aliases": [
+        "Credo Technology Group Holding"
+      ],
+      "award_names": [
+        "CREDO TECHNOLOGY GROUP HOLDING LTD"
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "Credo Technology Group Holding Ltd",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CRDO"
+    },
+    "WYFI": {
+      "cik": "2042022",
+      "aliases": [
+        "WhiteFiber"
+      ],
+      "award_names": [
+        "WHITEFIBER, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "ai",
+      "issuer": "WhiteFiber, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:WYFI"
     },
     "MRNA": {
       "cik": "1682852",
@@ -44,97 +659,1137 @@
         "Moderna"
       ],
       "award_names": [
-        "MODERNA US, INC."
+        "MODERNA US, INC.",
+        "MODERNA, INC."
       ],
-      "market_cap_usd": null
-    },
-    "RCAT": {
-      "cik": "748268",
-      "aliases": [
-        "Red Cat Holdings"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
-    },
-    "ONDS": {
-      "cik": "1646188",
-      "aliases": [
-        "Ondas Holdings"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
-    },
-    "RKLB": {
-      "cik": "1819994",
-      "aliases": [
-        "Rocket Lab"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
-    },
-    "ASTS": {
-      "cik": "1780312",
-      "aliases": [
-        "AST SpaceMobile"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
-    },
-    "IONQ": {
-      "cik": "1824920",
-      "aliases": [
-        "IonQ"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
-    },
-    "RGTI": {
-      "cik": "1838359",
-      "aliases": [
-        "Rigetti Computing"
-      ],
-      "award_names": [],
-      "market_cap_usd": null
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Moderna, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:MRNA"
     },
     "PDSB": {
       "cik": "1472091",
       "aliases": [
         "PDS Biotechnology"
       ],
-      "award_names": [],
-      "market_cap_usd": null
+      "award_names": [
+        "PDS BIOTECHNOLOGY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "PDS Biotechnology Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PDSB"
+    },
+    "XENE": {
+      "cik": "1582313",
+      "aliases": [
+        "Xenon Pharmaceuticals"
+      ],
+      "award_names": [
+        "XENON PHARMACEUTICALS INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Xenon Pharmaceuticals Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:XENE"
+    },
+    "HRMY": {
+      "cik": "1802665",
+      "aliases": [
+        "Harmony Biosciences"
+      ],
+      "award_names": [
+        "HARMONY BIOSCIENCES HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Harmony Biosciences Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:HRMY"
+    },
+    "SANA": {
+      "cik": "1770121",
+      "aliases": [
+        "Sana Biotechnology"
+      ],
+      "award_names": [
+        "SANA BIOTECHNOLOGY, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Sana Biotechnology, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:SANA"
+    },
+    "PRAX": {
+      "cik": "1689548",
+      "aliases": [
+        "Praxis Precision Medicines",
+        "Praxis Precision"
+      ],
+      "award_names": [
+        "PRAXIS PRECISION MEDICINES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Praxis Precision Medicines, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PRAX"
+    },
+    "GRAL": {
+      "cik": "1699031",
+      "aliases": [
+        "GRAIL, Inc",
+        "GRAIL Inc"
+      ],
+      "award_names": [
+        "GRAIL, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "GRAIL, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:GRAL"
+    },
+    "ELDN": {
+      "cik": "1404281",
+      "aliases": [
+        "Eledon Pharmaceuticals"
+      ],
+      "award_names": [
+        "ELEDON PHARMACEUTICALS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Eledon Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ELDN"
+    },
+    "CRSP": {
+      "cik": "1674416",
+      "aliases": [
+        "CRISPR Therapeutics"
+      ],
+      "award_names": [
+        "CRISPR THERAPEUTICS AG"
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "CRISPR Therapeutics AG",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CRSP"
+    },
+    "BEAM": {
+      "cik": "1745999",
+      "aliases": [
+        "Beam Therapeutics"
+      ],
+      "award_names": [
+        "BEAM THERAPEUTICS INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Beam Therapeutics Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:BEAM"
+    },
+    "NTLA": {
+      "cik": "1652130",
+      "aliases": [
+        "Intellia Therapeutics"
+      ],
+      "award_names": [
+        "INTELLIA THERAPEUTICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Intellia Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:NTLA"
+    },
+    "RXRX": {
+      "cik": "1601830",
+      "aliases": [
+        "Recursion Pharmaceuticals"
+      ],
+      "award_names": [
+        "RECURSION PHARMACEUTICALS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "RECURSION PHARMACEUTICALS, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RXRX"
+    },
+    "RLAY": {
+      "cik": "1812364",
+      "aliases": [
+        "Relay Therapeutics"
+      ],
+      "award_names": [
+        "RELAY THERAPEUTICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Relay Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RLAY"
+    },
+    "VKTX": {
+      "cik": "1607678",
+      "aliases": [
+        "Viking Therapeutics"
+      ],
+      "award_names": [
+        "VIKING THERAPEUTICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Viking Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:VKTX"
+    },
+    "ARWR": {
+      "cik": "879407",
+      "aliases": [
+        "ARROWHEAD PHARMACEUTICALS"
+      ],
+      "award_names": [
+        "ARROWHEAD PHARMACEUTICALS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "ARROWHEAD PHARMACEUTICALS, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ARWR"
+    },
+    "IOVA": {
+      "cik": "1425205",
+      "aliases": [
+        "IOVANCE BIOTHERAPEUTICS"
+      ],
+      "award_names": [
+        "IOVANCE BIOTHERAPEUTICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "IOVANCE BIOTHERAPEUTICS, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:IOVA"
+    },
+    "BCRX": {
+      "cik": "882796",
+      "aliases": [
+        "BIOCRYST PHARMACEUTICALS"
+      ],
+      "award_names": [
+        "BIOCRYST PHARMACEUTICALS INC"
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "BIOCRYST PHARMACEUTICALS INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:BCRX"
+    },
+    "ADMA": {
+      "cik": "1368514",
+      "aliases": [
+        "ADMA BIOLOGICS"
+      ],
+      "award_names": [
+        "ADMA BIOLOGICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "ADMA BIOLOGICS, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ADMA"
+    },
+    "FATE": {
+      "cik": "1434316",
+      "aliases": [
+        "FATE THERAPEUTICS"
+      ],
+      "award_names": [
+        "FATE THERAPEUTICS INC"
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "FATE THERAPEUTICS INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:FATE"
+    },
+    "KYMR": {
+      "cik": "1815442",
+      "aliases": [
+        "Kymera Therapeutics"
+      ],
+      "award_names": [
+        "KYMERA THERAPEUTICS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "biotech",
+      "issuer": "Kymera Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:KYMR"
     },
     "FCEL": {
       "cik": "886128",
       "aliases": [
-        "FuelCell Energy"
+        "FUELCELL ENERGY"
       ],
-      "award_names": [],
-      "market_cap_usd": null
+      "award_names": [
+        "FUELCELL ENERGY INC"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "FUELCELL ENERGY INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:FCEL"
     },
-    "VUZI": {
-      "cik": "1463972",
+    "PLUG": {
+      "cik": "1093691",
       "aliases": [
-        "Vuzix"
+        "PLUG POWER"
       ],
-      "award_names": [],
-      "market_cap_usd": null
+      "award_names": [
+        "PLUG POWER INC"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "PLUG POWER INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PLUG"
     },
-    "PLTR": {
-      "cik": "1321655",
+    "BE": {
+      "cik": "1664703",
       "aliases": [
-        "Palantir Technologies"
+        "Bloom Energy"
       ],
-      "award_names": [],
-      "market_cap_usd": null
+      "award_names": [
+        "BLOOM ENERGY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Bloom Energy Corp",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:BE"
     },
-    "AVAV": {
-      "cik": "1368622",
+    "NNE": {
+      "cik": "1923891",
       "aliases": [
-        "AeroVironment"
+        "Nano Nuclear Energy"
       ],
-      "award_names": [],
-      "market_cap_usd": null
+      "award_names": [
+        "NANO NUCLEAR ENERGY INC."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Nano Nuclear Energy Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:NNE"
+    },
+    "SMR": {
+      "cik": "1822966",
+      "aliases": [
+        "NuScale Power"
+      ],
+      "award_names": [
+        "NUSCALE POWER CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "NUSCALE POWER Corp",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:SMR"
+    },
+    "OKLO": {
+      "cik": "1849056",
+      "aliases": [
+        "Oklo"
+      ],
+      "award_names": [
+        "OKLO INC."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Oklo Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:OKLO"
+    },
+    "LEU": {
+      "cik": "1065059",
+      "aliases": [
+        "Centrus Energy"
+      ],
+      "award_names": [
+        "CENTRUS ENERGY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "CENTRUS ENERGY CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LEU"
+    },
+    "CCJ": {
+      "cik": "1009001",
+      "aliases": [
+        "CAMECO"
+      ],
+      "award_names": [
+        "CAMECO CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "CAMECO CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:CCJ"
+    },
+    "UEC": {
+      "cik": "1334933",
+      "aliases": [
+        "Uranium Energy"
+      ],
+      "award_names": [
+        "URANIUM ENERGY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "URANIUM ENERGY CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSEAMERICAN:UEC"
+    },
+    "DNN": {
+      "cik": "1063259",
+      "aliases": [
+        "DENISON MINES"
+      ],
+      "award_names": [
+        "DENISON MINES CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "DENISON MINES CORP.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSEAMERICAN:DNN"
+    },
+    "CEG": {
+      "cik": "1868275",
+      "aliases": [
+        "Constellation Energy"
+      ],
+      "award_names": [
+        "CONSTELLATION ENERGY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Constellation Energy Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CEG"
+    },
+    "VST": {
+      "cik": "1692819",
+      "aliases": [
+        "Vistra"
+      ],
+      "award_names": [
+        "VISTRA CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Vistra Corp.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:VST"
+    },
+    "FLNC": {
+      "cik": "1868941",
+      "aliases": [
+        "Fluence Energy"
+      ],
+      "award_names": [
+        "FLUENCE ENERGY, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Fluence Energy, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:FLNC"
+    },
+    "ENVX": {
+      "cik": "1828318",
+      "aliases": [
+        "Enovix"
+      ],
+      "award_names": [
+        "ENOVIX CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Enovix Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ENVX"
+    },
+    "EOSE": {
+      "cik": "1805077",
+      "aliases": [
+        "Eos Energy Enterprises",
+        "Eos Energy"
+      ],
+      "award_names": [
+        "EOS ENERGY ENTERPRISES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "energy",
+      "issuer": "Eos Energy Enterprises, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:EOSE"
+    },
+    "IONQ": {
+      "cik": "1824920",
+      "aliases": [
+        "IonQ"
+      ],
+      "award_names": [
+        "IONQ, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "IonQ, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:IONQ"
+    },
+    "RGTI": {
+      "cik": "1838359",
+      "aliases": [
+        "Rigetti Computing"
+      ],
+      "award_names": [
+        "RIGETTI COMPUTING, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "Rigetti Computing, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RGTI"
+    },
+    "QBTS": {
+      "cik": "1907982",
+      "aliases": [
+        "D-Wave Quantum",
+        "D-Wave"
+      ],
+      "award_names": [
+        "D-WAVE QUANTUM INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "D-Wave Quantum Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:QBTS"
+    },
+    "QUBT": {
+      "cik": "1758009",
+      "aliases": [
+        "Quantum Computing Inc",
+        "Quantum Computing, Inc",
+        "QCi"
+      ],
+      "award_names": [
+        "QUANTUM COMPUTING INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "Quantum Computing Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:QUBT"
+    },
+    "INFQ": {
+      "cik": "2007825",
+      "aliases": [
+        "Infleqtion"
+      ],
+      "award_names": [
+        "INFLEQTION, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "Infleqtion, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:INFQ"
+    },
+    "ARQQ": {
+      "cik": "1859690",
+      "aliases": [
+        "Arqit Quantum"
+      ],
+      "award_names": [
+        "ARQIT QUANTUM INC."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "Arqit Quantum Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ARQQ"
+    },
+    "LAES": {
+      "cik": "1951222",
+      "aliases": [
+        "SEALSQ"
+      ],
+      "award_names": [
+        "SEALSQ CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "SEALSQ Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:LAES"
+    },
+    "BTQ": {
+      "cik": "1821866",
+      "aliases": [
+        "BTQ Technologies"
+      ],
+      "award_names": [
+        "BTQ TECHNOLOGIES CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "BTQ Technologies Corp.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:BTQ"
+    },
+    "IBM": {
+      "cik": "51143",
+      "aliases": [
+        "INTERNATIONAL BUSINESS MACHINES",
+        "IBM"
+      ],
+      "award_names": [
+        "INTERNATIONAL BUSINESS MACHINES CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:IBM"
+    },
+    "HON": {
+      "cik": "773840",
+      "aliases": [
+        "HONEYWELL INTERNATIONAL",
+        "Honeywell"
+      ],
+      "award_names": [
+        "HONEYWELL INTERNATIONAL INC"
+      ],
+      "market_cap_usd": null,
+      "group": "quantum",
+      "issuer": "HONEYWELL INTERNATIONAL INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:HON"
+    },
+    "RKLB": {
+      "cik": "1819994",
+      "aliases": [
+        "Rocket Lab"
+      ],
+      "award_names": [
+        "ROCKET LAB CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Rocket Lab Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RKLB"
+    },
+    "ASTS": {
+      "cik": "1780312",
+      "aliases": [
+        "AST SpaceMobile"
+      ],
+      "award_names": [
+        "AST SPACEMOBILE, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "AST SpaceMobile, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ASTS"
+    },
+    "LUNR": {
+      "cik": "1844452",
+      "aliases": [
+        "Intuitive Machines"
+      ],
+      "award_names": [
+        "INTUITIVE MACHINES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Intuitive Machines, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:LUNR"
+    },
+    "RDW": {
+      "cik": "1819810",
+      "aliases": [
+        "Redwire"
+      ],
+      "award_names": [
+        "REDWIRE CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Redwire Corp",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:RDW"
+    },
+    "PL": {
+      "cik": "1836833",
+      "aliases": [
+        "Planet Labs"
+      ],
+      "award_names": [
+        "PLANET LABS PBC"
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Planet Labs PBC",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:PL"
+    },
+    "BKSY": {
+      "cik": "1753539",
+      "aliases": [
+        "BlackSky Technology",
+        "BlackSky"
+      ],
+      "award_names": [
+        "BLACKSKY TECHNOLOGY INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "BlackSky Technology Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:BKSY"
+    },
+    "SPIR": {
+      "cik": "1816017",
+      "aliases": [
+        "Spire Global"
+      ],
+      "award_names": [
+        "SPIRE GLOBAL, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Spire Global, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:SPIR"
+    },
+    "VSAT": {
+      "cik": "797721",
+      "aliases": [
+        "VIASAT"
+      ],
+      "award_names": [
+        "VIASAT INC"
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "VIASAT INC",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:VSAT"
+    },
+    "FLY": {
+      "cik": "1860160",
+      "aliases": [
+        "Firefly Aerospace"
+      ],
+      "award_names": [
+        "FIREFLY AEROSPACE INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Firefly Aerospace Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:FLY"
+    },
+    "SIDU": {
+      "cik": "1879726",
+      "aliases": [
+        "Sidus Space"
+      ],
+      "award_names": [
+        "SIDUS SPACE INC."
+      ],
+      "market_cap_usd": null,
+      "group": "space",
+      "issuer": "Sidus Space Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:SIDU"
+    },
+    "MP": {
+      "cik": "1801368",
+      "aliases": [
+        "MP Materials"
+      ],
+      "award_names": [
+        "MP MATERIALS CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "MP Materials Corp./ DE",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:MP"
+    },
+    "USAR": {
+      "cik": "1970622",
+      "aliases": [
+        "USA Rare Earth"
+      ],
+      "award_names": [
+        "USA RARE EARTH, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "USA Rare Earth, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:USAR"
+    },
+    "UUUU": {
+      "cik": "1385849",
+      "aliases": [
+        "Energy Fuels Inc"
+      ],
+      "award_names": [
+        "ENERGY FUELS INC"
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "ENERGY FUELS INC",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSEAMERICAN:UUUU"
+    },
+    "LAC": {
+      "cik": "1966983",
+      "aliases": [
+        "Lithium Americas"
+      ],
+      "award_names": [
+        "LITHIUM AMERICAS CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "LITHIUM AMERICAS CORP.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LAC"
+    },
+    "LAR": {
+      "cik": "1440972",
+      "aliases": [
+        "Lithium Argentina"
+      ],
+      "award_names": [
+        "LITHIUM ARGENTINA AG"
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "Lithium Argentina AG",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:LAR"
+    },
+    "TMC": {
+      "cik": "1798562",
+      "aliases": [
+        "TMC the metals Co",
+        "The Metals Company"
+      ],
+      "award_names": [
+        "TMC THE METALS CO INC."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "TMC the metals Co Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:TMC"
+    },
+    "UAMY": {
+      "cik": "101538",
+      "aliases": [
+        "United States Antimony",
+        "U.S. Antimony"
+      ],
+      "award_names": [
+        "UNITED STATES ANTIMONY CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "UNITED STATES ANTIMONY CORP",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:UAMY"
+    },
+    "CRML": {
+      "cik": "1951089",
+      "aliases": [
+        "Critical Metals Corp"
+      ],
+      "award_names": [
+        "CRITICAL METALS CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "Critical Metals Corp.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:CRML"
+    },
+    "PPTA": {
+      "cik": "1526243",
+      "aliases": [
+        "PERPETUA RESOURCES"
+      ],
+      "award_names": [
+        "PERPETUA RESOURCES CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "PERPETUA RESOURCES CORP.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PPTA"
+    },
+    "ABAT": {
+      "cik": "1576873",
+      "aliases": [
+        "AMERICAN BATTERY TECHNOLOGY"
+      ],
+      "award_names": [
+        "AMERICAN BATTERY TECHNOLOGY CO"
+      ],
+      "market_cap_usd": null,
+      "group": "minerals",
+      "issuer": "AMERICAN BATTERY TECHNOLOGY Co",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ABAT"
+    },
+    "TTD": {
+      "cik": "1671933",
+      "aliases": [
+        "The Trade Desk",
+        "Trade Desk, Inc"
+      ],
+      "award_names": [
+        "TRADE DESK, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Trade Desk, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:TTD"
+    },
+    "ABTC": {
+      "cik": "1755953",
+      "aliases": [
+        "American Bitcoin Corp",
+        "American Bitcoin Corporation"
+      ],
+      "award_names": [
+        "AMERICAN BITCOIN CORP."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "American Bitcoin Corp.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ABTC"
+    },
+    "PUSA": {
+      "cik": "2009312",
+      "aliases": [
+        "Powerus Corp",
+        "Powerus Inc"
+      ],
+      "award_names": [
+        "POWERUS CORP"
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Powerus Corp",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:PUSA"
+    },
+    "SOUN": {
+      "cik": "1840856",
+      "aliases": [
+        "SoundHound AI"
+      ],
+      "award_names": [
+        "SOUNDHOUND AI, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "SOUNDHOUND AI, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:SOUN"
+    },
+    "UPST": {
+      "cik": "1647639",
+      "aliases": [
+        "Upstart Holdings"
+      ],
+      "award_names": [
+        "UPSTART HOLDINGS, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Upstart Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:UPST"
+    },
+    "OPEN": {
+      "cik": "1801169",
+      "aliases": [
+        "Opendoor Technologies Inc",
+        "Opendoor"
+      ],
+      "award_names": [
+        "OPENDOOR TECHNOLOGIES INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Opendoor Technologies Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:OPEN"
+    },
+    "LCID": {
+      "cik": "1811210",
+      "aliases": [
+        "Lucid Group"
+      ],
+      "award_names": [
+        "LUCID GROUP, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Lucid Group, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:LCID"
+    },
+    "RIVN": {
+      "cik": "1874178",
+      "aliases": [
+        "Rivian Automotive",
+        "Rivian"
+      ],
+      "award_names": [
+        "RIVIAN AUTOMOTIVE, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Rivian Automotive, Inc./ DE",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RIVN"
+    },
+    "JOBY": {
+      "cik": "1819848",
+      "aliases": [
+        "Joby Aviation"
+      ],
+      "award_names": [
+        "JOBY AVIATION, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Joby Aviation, Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:JOBY"
+    },
+    "ACHR": {
+      "cik": "1824502",
+      "aliases": [
+        "Archer Aviation"
+      ],
+      "award_names": [
+        "ARCHER AVIATION INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Archer Aviation Inc.",
+      "exchange": "NYSE",
+      "quote_symbol": "NYSE:ACHR"
+    },
+    "EVGO": {
+      "cik": "1821159",
+      "aliases": [
+        "EVgo"
+      ],
+      "award_names": [
+        "EVGO INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "EVgo Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:EVGO"
+    },
+    "RUN": {
+      "cik": "1469367",
+      "aliases": [
+        "Sunrun"
+      ],
+      "award_names": [
+        "SUNRUN INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Sunrun Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:RUN"
+    },
+    "ENPH": {
+      "cik": "1463101",
+      "aliases": [
+        "Enphase Energy"
+      ],
+      "award_names": [
+        "ENPHASE ENERGY, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "Enphase Energy, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:ENPH"
+    },
+    "SEDG": {
+      "cik": "1419612",
+      "aliases": [
+        "SOLAREDGE TECHNOLOGIES",
+        "SolarEdge"
+      ],
+      "award_names": [
+        "SOLAREDGE TECHNOLOGIES, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "SOLAREDGE TECHNOLOGIES, INC.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:SEDG"
+    },
+    "GPRO": {
+      "cik": "1500435",
+      "aliases": [
+        "GoPro"
+      ],
+      "award_names": [
+        "GOPRO, INC."
+      ],
+      "market_cap_usd": null,
+      "group": "turnaround",
+      "issuer": "GoPro, Inc.",
+      "exchange": "Nasdaq",
+      "quote_symbol": "NASDAQ:GPRO"
     }
   },
   "feeds": [
@@ -149,5 +1804,27 @@
       "source": "Newswire",
       "url": "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFpQWg=="
     }
-  ]
+  ],
+  "universe": {
+    "revision": "2026-12-29.1",
+    "directory": "SEC",
+    "existing": [
+      "NVDA",
+      "LMT",
+      "RTX",
+      "MRNA",
+      "RCAT",
+      "ONDS",
+      "RKLB",
+      "ASTS",
+      "IONQ",
+      "RGTI",
+      "PDSB",
+      "FCEL",
+      "VUZI",
+      "PLTR",
+      "AVAV"
+    ],
+    "enabled_from": "2026-12-29T18:07:00+00:00"
+  }
 }
