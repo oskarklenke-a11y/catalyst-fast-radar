@@ -94,7 +94,7 @@ def acceptance_lead(text):
 
 
 def filing_id(event, company):
-    if event.source != "SEC" or event.kind != "8-K":
+    if event.source != "SEC" or event.kind not in ("8-K", "6-K", "4"):
         return None
     match = _INDEX.fullmatch(event.url)
     if (match and int(match[1]) == int(company["cik"])
@@ -306,6 +306,13 @@ def scan(client, config, state, now, probe=False):
                 continue
             accession = filing_id(event, companies[ticker])
             references = {"accession": accession} if accession else {}
+            if accession and event.kind == "8-K":
+                # Public item codes aid review of rejected filings. Never score or
+                # publish a lead solely because its item codes were retained here.
+                items = sorted(set(re.findall(r"\bItem\s+([1-9]\.[0-9]{2})\b",
+                                              event.description, re.I)))
+                if items:
+                    references["items"] = items[:24]
             if event.kind == "4" and not is_first:
                 try:
                     if not insider_purchase(client, event):
@@ -322,7 +329,7 @@ def scan(client, config, state, now, probe=False):
                         errors.append(name)
                     continue
             result = assess(event, companies[ticker], now)
-            if accession and not is_first and result is None:
+            if accession and event.kind == "8-K" and not is_first and result is None:
                 if not detail_budget:
                     count("detail_deferred")
                     # Provide a reference for hourly review even if the feed rolls over.
