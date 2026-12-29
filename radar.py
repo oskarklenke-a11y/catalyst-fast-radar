@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-from sources import clean, Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
+from sources import audit_directory, clean, Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
 
 ROOT = Path(__file__).resolve().parent
 RULES = (
@@ -214,7 +214,12 @@ def save(path, data):
 
 
 def scan(client, config, state, now, probe=False):
-    companies = config["companies"]
+    settings = config.get("universe", {})
+    audit = state.get("universe", {})
+    paused = audit.get("paused", []) if settings and audit.get("revision") == settings["revision"] else []
+    companies = {ticker: co for ticker, co in config["companies"].items() if ticker not in paused}
+    existing = set(settings.get("existing", []))
+    enabled_from = timestamp(settings["enabled_from"]) if settings else None
     feeds = [(f"SEC_{form}", lambda form=form, url=url:
               feed_events(client.get(url), "SEC", 22, kind=form)) for form, url in FEEDS.items()]
     feeds.extend((feed["id"], lambda f=feed: feed_events(
@@ -289,6 +294,9 @@ def scan(client, config, state, now, probe=False):
             if not ticker:
                 count("unmatched")
                 continue
+            if enabled_from and ticker not in existing and event.published < enabled_from:
+                count("pre_activation")
+                continue
             if key in seen:
                 count("repeat")
                 continue
@@ -350,6 +358,8 @@ def scan(client, config, state, now, probe=False):
             recent[fingerprint] = now.isoformat()
             row = dict(id=key, ticker=ticker, source=event.source, published=event.published.isoformat(),
                        detected_utc=now.isoformat(), **references, **result)
+            if event.kind == "purchase" and event.ownership:
+                row["ownership"] = event.ownership
             # Store only allowlisted corporate symbols and structured fields in public history.
             count("qualified")
             history.append(row)
@@ -495,6 +505,7 @@ def main():
         return 0
     results, errors = scan(client, config, state, now, args.probe)
     if not args.probe:
+        audit_directory(client, config, state, now)
         save(args.state, state)
         save(ROOT / "new_signals.json", results)
         for signal in results:
