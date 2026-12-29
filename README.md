@@ -55,6 +55,12 @@ Die separate ChatGPT-Aufgabe für diesen Pull Request verwendet dessen Commit-Up
 - Meldungen aus einem begrenzten Feed können trotz Aufnahme eines Tickers fehlen. Eine CIK-Zuordnung bestätigt die Identität, keine vollständige Einzelabfrage sämtlicher Filings. Bei Vergaben wird der Empfängername mit hinterlegten juristischen Namen abgeglichen. Nicht einzeln erfasste Tochtergesellschaften können fehlen.
 - Bei eindeutigen einzelnen direkten Form-4-Käufen (P/A) ist ownership.increase_pct der Zuwachs bezogen auf den vorherigen direkten Bestand der gemeldeten Aktienklasse. Bei vorherigem Bestand null wird keine Prozentangabe gemacht. Mehrere Transaktionen, mehrere Meldepflichtige, indirekte oder nicht eindeutige Bestände bleiben ohne Quote. Das Merkmal beeinflusst weder die Punkte noch die Alarmschwelle. Originale, Fußnoten und mögliche Handelspläne gesondert prüfen.
 
+### Unabhängige Stichprobe
+
+An Werktagen (Mo–Fr) ab 12 UTC liest der Radar nach dem laufenden Scan höchstens einen SEC-Tagesindex für denselben Wochentag der Vorwoche. In `review_samples` stehen die Anzahl der gültigen 8-K/6-K je Gruppe und jeweils höchstens eine Referenz innerhalb und außerhalb der heutigen CIK-Liste. Für die Auswahl zählt der kleinste SHA-256-Wert aus Datum, CIK und Accession in dieser Reihenfolge, getrennt durch Doppelpunkte. Die Auswahl ist unabhängig von Kursentwicklung, Radar-Regeln und früheren Alarmen. Es bleiben höchstens 30 Stichprobentage gespeichert. Der Status `unavailable` bedeutet, dass der Index fehlt oder nicht validiert werden konnte.
+
+Erst nach Prüfung von Original und damaliger Abdeckung lässt sich ein Fund als verpasst einstufen. Nachträgliche Korrekturen von SEC-Dokumenten sind möglich. Die Stichprobe erzeugt weder Warnungen noch Simulationen oder Änderungen der Signale. Aus ihr lässt sich keine Trefferquote für den Gesamtmarkt ableiten.
+
 ## Quellen und Abdeckung
 
 | Quelle | Verarbeitung |
