@@ -67,37 +67,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_success_utc": "2026-12-29T14:00:23.289387+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_attempt_utc": "2026-12-29T14:00:23.289387+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_success_utc": "2026-12-29T14:00:23.289387+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_attempt_utc": "2026-12-29T14:00:23.289387+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_success_utc": "2026-12-29T14:00:23.289387+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_attempt_utc": "2026-12-29T14:00:23.289387+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_success_utc": "2026-12-29T14:00:23.289387+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_attempt_utc": "2026-12-29T14:00:23.289387+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_success_utc": "2026-12-29T14:00:23.289387+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-29T13:55:20.639116+00:00",
+      "last_attempt_utc": "2026-12-29T14:00:23.289387+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -294,36 +294,36 @@
     },
     "2026-12-29": {
       "SEC_8-K": {
-        "polls": 163,
-        "entries": 16300,
-        "unmatched": 16291,
+        "polls": 164,
+        "entries": 16400,
+        "unmatched": 16390,
         "source_error": 1,
         "no_rule": 1,
-        "repeat": 8
+        "repeat": 9
       },
       "SEC_6-K": {
-        "polls": 163,
-        "entries": 16300,
-        "unmatched": 16300,
+        "polls": 164,
+        "entries": 16400,
+        "unmatched": 16400,
         "source_error": 1
       },
       "SEC_4": {
-        "polls": 163,
-        "entries": 16300,
-        "unmatched": 16162,
+        "polls": 164,
+        "entries": 16400,
+        "unmatched": 16261,
         "not_purchase": 1,
-        "repeat": 137,
+        "repeat": 138,
         "source_error": 1
       },
       "nvidia-ir": {
-        "polls": 164,
-        "entries": 3280,
-        "outside_window": 3280
+        "polls": 165,
+        "entries": 3300,
+        "outside_window": 3300
       },
       "businesswire-tech": {
-        "polls": 164,
-        "entries": 6516,
-        "unmatched": 6516
+        "polls": 165,
+        "entries": 6553,
+        "unmatched": 6553
       },
       "USAspending": {
         "source_error": 1,
