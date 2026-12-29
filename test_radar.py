@@ -390,5 +390,40 @@ class UniverseTests(unittest.TestCase):
         self.assertEqual([row.ticker for row in result], ["UMAC"])
 
 
+    def test_independent_sample(self):
+        from radar import index_sample
+        day = dt.date(2026, 12, 22)
+        header = "CIK|Company Name|Form Type|Date Filed|Filename\n"
+        rows = [
+            "748268|A|8-K|20261222|edgar/data/748268/0000000001-26-000001.txt",
+            "9|B|6-K|2026-12-22|edgar/data/9/0000000002-26-000002.txt",
+            "8|C|8-K|2026-12-22|edgar/data/8/0000000003-26-000003.txt",
+            "9|D|8-K/A|20261222|edgar/data/9/0000000004-26-000004.txt",
+            "9|D|6-K|20261223|edgar/data/9/0000000004-26-000005.txt",
+            "9|D|8-K|20261222|edgar/data/1/0000000004-26-000006.txt",
+        ]
+        def sample(lines):
+            return index_sample((header + "\n".join(lines)).encode(), day, CONFIG["companies"])
+        a = sample(rows)
+        self.assertEqual(a, sample(list(reversed(rows)) + rows))
+        self.assertEqual((a["listed_count"], a["other_count"], a["listed"]["ticker"]), (1, 2, "RCAT"))
+        self.assertIsNone(a["other"]["ticker"])
+        with self.assertRaises(ValueError):
+            sample(["<html>no data</html>"])
+
+    def test_review_isolated(self):
+        from radar import review_index
+        now = dt.datetime(2027, 1, 5, 13, tzinfo=UTC)
+        state = {"signals": [], "seen": {}, "rejections": []}
+        client = Mock()
+        client.get.side_effect = SourceError("HTTP 404")
+        for t in (now.replace(hour=1), now.replace(day=3), now, now):
+            review_index(client, CONFIG, state, t)
+        client.get.assert_called_once_with(
+            "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261229.idx", max_bytes=8_000_000)
+        self.assertEqual(state.pop("review_samples")["2026-12-29"]["status"], "unavailable")
+        self.assertEqual(state, {"signals": [], "seen": {}, "rejections": []})
+
+
 if __name__ == "__main__":
     unittest.main()
