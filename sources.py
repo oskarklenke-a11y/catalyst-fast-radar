@@ -1,5 +1,6 @@
 """Adapters for public feeds. Never persist raw feed text."""
 import datetime as dt
+from decimal import Decimal, InvalidOperation
 import email.utils
 import html
 import json
@@ -33,6 +34,7 @@ class Event:
     ticker: str = ""
     amount: float = 0
     kind: str = ""
+    ownership: dict = None
 
 
 def timestamp(value):
@@ -137,6 +139,11 @@ def feed_events(data, source, trust, ticker="", kind=""):
                     link, published, ticker, kind=kind)
 
 
+def _recipient(value):
+    # Keep legal suffixes. Punctuation alone should not hide an exact match.
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
 def load_awards(client, now, companies):
     # Award-level totals can include modifications. Treat these rows as leads.
     start = (now - dt.timedelta(days=45)).date().isoformat()
@@ -153,15 +160,43 @@ def load_awards(client, now, companies):
     if not isinstance(awards.get("results"), list):
         raise ValueError("unexpected award payload")
     for row in awards["results"]:
-        recipient = (row.get("Recipient Name") or "").casefold()
-        ticker = next((symbol for symbol, company in companies.items()
-                       if recipient in [alias.casefold() for alias in company.get("award_names", [])]), "")
+        recipient = _recipient(row.get("Recipient Name") or "")
+        matches = [symbol for symbol, company in companies.items()
+                   if recipient and any(_recipient(alias) == recipient for alias in company.get("award_names", []))]
+        ticker = matches[0] if len(matches) == 1 else ""
         key = row.get("generated_internal_id")
         if not ticker or not key or not row.get("Start Date") or not row.get("Award Amount"):
             continue
         url = "https://www.usaspending.gov/award/" + urllib.parse.quote(key, safe="")
         yield Event("USAspending", 20, key, "", "", url, timestamp(row["Start Date"]), ticker,
                     float(row["Award Amount"]), "award")
+
+
+def position_change(root, tx):
+    """Describe only a single direct purchase in the reported share class."""
+    unknown = {"basis": "unknown"}
+    if (len(root.findall(".//nonDerivativeTransaction")) != 1
+            or len(root.findall(".//reportingOwner")) != 1
+            or root.find(".//derivativeTransaction") is not None
+            or tx.findtext("ownershipNature/directOrIndirectOwnership/value") != "D"):
+        return unknown
+    paths = ("transactionAmounts/transactionShares",
+             "postTransactionAmounts/sharesOwnedFollowingTransaction")
+    try:
+        if any(tx.find(path + "/footnoteId") is not None for path in paths):
+            return unknown
+        bought, after = [Decimal(tx.findtext(path + "/value", "")) for path in paths]
+        if not (bought.is_finite() and after.is_finite() and 0 < bought <= after <= 10**15):
+            return unknown
+        before = after - bought
+        if before == 0:
+            return {"basis": "zero_prior_direct"}
+        pct = 100 * bought / before
+        if not 0 < pct <= 10**12:
+            return unknown
+        return {"basis": "single_direct", "increase_pct": float(round(pct, 4))}
+    except (InvalidOperation, ValueError, ArithmeticError):
+        return unknown
 
 
 def insider_purchase(client, event):
@@ -177,14 +212,55 @@ def insider_purchase(client, event):
         if b"<!DOCTYPE" in data.upper():
             raise ValueError("unexpected Form 4 XML")
         root = ET.fromstring(data)
-        ticker = (root.findtext("issuer/issuerTradingSymbol") or "").upper()
+        for element in root.iter():
+            element.tag = element.tag.rsplit("}", 1)[-1]
+        ticker = (root.findtext("issuer/issuerTradingSymbol") or "").strip().upper()
         for tx in root.findall(".//nonDerivativeTransaction"):
             code = tx.findtext("transactionCoding/transactionCode")
             direction = tx.findtext("transactionAmounts/transactionAcquiredDisposedCode/value")
             if code == "P" and direction == "A":
                 event.ticker = ticker
                 event.kind = "purchase"
+                event.ownership = position_change(root, tx)
                 return True
         return False
     raise SourceError("Form 4 XML unavailable")
 
+
+SEC_DIRECTORY = "https://www.sec.gov/files/company_tickers_exchange.json"
+
+
+def audit_directory(client, config, state, now):
+    """Check ticker/CIK pairs after feed processing. Never auto-reassign tickers."""
+    settings = config.get("universe")
+    if not settings:
+        return
+    companies = config["companies"]
+    audit = state.setdefault("universe", {})
+    if audit.get("revision") != settings["revision"]:
+        audit.clear()
+        audit.update(revision=settings["revision"], configured=len(companies), paused=[])
+    if audit.get("checked_utc", "")[:10] == now.date().isoformat():
+        return
+    if audit.get("attempt_utc", "")[:13] == now.isoformat()[:13]:
+        return
+    audit["attempt_utc"] = now.isoformat()
+    try:
+        data = json.loads(client.get(SEC_DIRECTORY, max_bytes=3_000_000))
+        fields = data["fields"]
+        ti, ci, ei = (fields.index(x) for x in ("ticker", "cik", "exchange"))
+        by_ticker = {}
+        for row in data["data"]:
+            if row[ti] in companies:
+                by_ticker.setdefault(row[ti], set()).add((str(row[ci]), row[ei]))
+        if len(by_ticker) < 0.9 * len(companies):
+            raise ValueError("directory incomplete")
+        paused = sorted(t for t, co in companies.items()
+                        if by_ticker.get(t) != {(co["cik"], co["exchange"])})
+    except (SourceError, KeyError, TypeError, IndexError, ValueError, AttributeError):
+        audit["status"] = "unavailable"
+        print("SEC directory unavailable; retaining last verified mapping")
+        return
+    audit.update(checked_utc=now.isoformat(), paused=paused, verified=len(companies)-len(paused),
+                 status="mismatch" if paused else "ok")
+    print("SEC directory:", audit["verified"], "verified,", len(paused), "paused")
