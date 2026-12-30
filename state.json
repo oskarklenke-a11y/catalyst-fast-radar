@@ -40,7 +40,13 @@
     "c03235356839077fd8d40c9902337920d0a159a6e75bf2f7fe8dfda4937f220f": "2026-12-30T21:10:19.295363+00:00",
     "19f7eec45a54d9c2766a56c36665820e5bf3c19da3a2c5db28679d14c8595195": "2026-12-30T21:10:19.295363+00:00",
     "ee49d13c1578cd54222908923e184f3017f95673dfec846f712fd63ae1f60bbe": "2026-12-30T21:10:19.295363+00:00",
-    "33c4663e7cdb17649eeaa8007bedd637bf016bb1d05faee23ba683d80b886420": "2026-12-30T21:10:19.295363+00:00"
+    "33c4663e7cdb17649eeaa8007bedd637bf016bb1d05faee23ba683d80b886420": "2026-12-30T21:10:19.295363+00:00",
+    "c5dcf5a7d258dfc00748cf4fa3a8005b0ab10df6b63d252a0d190cab7c39a7b0": "2026-12-30T21:15:35.092205+00:00",
+    "d75a7905d16e33ee1ffc04f9739de5617bf488fd40879a8f72f13d1d46ca01ff": "2026-12-30T21:15:35.092205+00:00",
+    "3b08b91fb804d94d69700782a4cb94ac899751cfe403b5a7f7c559219a0d4b0c": "2026-12-30T21:15:35.092205+00:00",
+    "79794329ff6ced4f0ad7b54a39897fb97604681d8dcf21e2bf4cc072f04c4fd7": "2026-12-30T21:15:35.092205+00:00",
+    "e5dae2fd8503876aedeaa81684bc93dc12fccffdfbd53e4b8de9e481a7a36040": "2026-12-30T21:15:35.092205+00:00",
+    "0704e1b125156bde933936c9399131b250ed3d67dae377d35c60e19eb54c8e0b": "2026-12-30T21:15:35.092205+00:00"
   },
   "correlations": {
     "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00"
@@ -78,37 +84,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_success_utc": "2026-12-30T21:15:35.092205+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_attempt_utc": "2026-12-30T21:15:35.092205+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_success_utc": "2026-12-30T21:15:35.092205+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_attempt_utc": "2026-12-30T21:15:35.092205+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_success_utc": "2026-12-30T21:15:35.092205+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_attempt_utc": "2026-12-30T21:15:35.092205+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_success_utc": "2026-12-30T21:15:35.092205+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_attempt_utc": "2026-12-30T21:15:35.092205+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_success_utc": "2026-12-30T21:15:35.092205+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T21:10:19.295363+00:00",
+      "last_attempt_utc": "2026-12-30T21:15:35.092205+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -345,39 +351,39 @@
     },
     "2026-12-30": {
       "SEC_8-K": {
-        "polls": 254,
-        "entries": 25400,
-        "unmatched": 25298,
+        "polls": 255,
+        "entries": 25500,
+        "unmatched": 25397,
         "detail_checked": 1,
         "no_rule": 1,
-        "repeat": 101,
+        "repeat": 102,
         "source_error": 1
       },
       "SEC_6-K": {
-        "polls": 254,
-        "entries": 25400,
-        "unmatched": 25093,
+        "polls": 255,
+        "entries": 25500,
+        "unmatched": 25192,
         "pre_activation": 252,
         "no_rule": 1,
-        "repeat": 54,
+        "repeat": 55,
         "source_error": 1
       },
       "SEC_4": {
-        "polls": 255,
-        "entries": 25500,
-        "unmatched": 25347,
-        "repeat": 146,
-        "not_purchase": 7
+        "polls": 256,
+        "entries": 25600,
+        "unmatched": 25438,
+        "repeat": 149,
+        "not_purchase": 13
       },
       "nvidia-ir": {
-        "polls": 255,
-        "entries": 5100,
-        "outside_window": 5100
+        "polls": 256,
+        "entries": 5120,
+        "outside_window": 5120
       },
       "businesswire-tech": {
-        "polls": 254,
-        "entries": 8625,
-        "unmatched": 8625,
+        "polls": 255,
+        "entries": 8658,
+        "unmatched": 8658,
         "source_error": 1
       },
       "USAspending": {
@@ -531,6 +537,60 @@
       "feed": "SEC_4",
       "utc": "2026-12-30T21:10:19.295363+00:00",
       "accession": "0001104659-26-141669"
+    },
+    {
+      "id": "c5dcf5a7d258dfc00748cf4fa3a8005b0ab10df6b63d252a0d190cab7c39a7b0",
+      "ticker": "LAES",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0002110281-26-000033"
+    },
+    {
+      "id": "d75a7905d16e33ee1ffc04f9739de5617bf488fd40879a8f72f13d1d46ca01ff",
+      "ticker": "PLUG",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0001104659-26-141696"
+    },
+    {
+      "id": "3b08b91fb804d94d69700782a4cb94ac899751cfe403b5a7f7c559219a0d4b0c",
+      "ticker": "PLUG",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0001104659-26-141695"
+    },
+    {
+      "id": "79794329ff6ced4f0ad7b54a39897fb97604681d8dcf21e2bf4cc072f04c4fd7",
+      "ticker": "PLUG",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0001104659-26-141693"
+    },
+    {
+      "id": "e5dae2fd8503876aedeaa81684bc93dc12fccffdfbd53e4b8de9e481a7a36040",
+      "ticker": "PLUG",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0001104659-26-141692"
+    },
+    {
+      "id": "0704e1b125156bde933936c9399131b250ed3d67dae377d35c60e19eb54c8e0b",
+      "ticker": "PLUG",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2026-12-30T21:15:35.092205+00:00",
+      "accession": "0001104659-26-141691"
     }
   ],
   "detail_retries": {},
