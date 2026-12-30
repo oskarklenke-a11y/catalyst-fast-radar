@@ -33,7 +33,8 @@
     "92dfea1a9e2e39f624ceb783863944755793b8871a2d5c6a87f02ac7057a0b12": "2026-12-29T21:15:19.591710+00:00",
     "dbedf9ab7932199ecb561f611739d3ccefd4a3f2082b46eea9a50de89b5cf33c": "2026-12-29T23:15:20.386055+00:00",
     "063a34166a9aac7a156cb732adad703d203d4de42dad3cafd9dbe7a53643f36e": "2026-12-30T00:20:19.982944+00:00",
-    "80958901520a3c3b67c08c42105217e8f19e88120f9f273338b2cb3409526aec": "2026-12-30T01:20:22.491641+00:00"
+    "80958901520a3c3b67c08c42105217e8f19e88120f9f273338b2cb3409526aec": "2026-12-30T01:20:22.491641+00:00",
+    "00f70b07e741d45f0322f65c3e64312990b9b6987f309bc76ac971a94a07fad7": "2026-12-30T12:40:37.176273+00:00"
   },
   "correlations": {
     "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00"
@@ -71,37 +72,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_success_utc": "2026-12-30T12:40:37.176273+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_attempt_utc": "2026-12-30T12:40:37.176273+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_success_utc": "2026-12-30T12:40:37.176273+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_attempt_utc": "2026-12-30T12:40:37.176273+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_success_utc": "2026-12-30T12:40:37.176273+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_attempt_utc": "2026-12-30T12:40:37.176273+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_success_utc": "2026-12-30T12:40:37.176273+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_attempt_utc": "2026-12-30T12:40:37.176273+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_success_utc": "2026-12-30T12:40:37.176273+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2026-12-30T12:35:18.800411+00:00",
+      "last_attempt_utc": "2026-12-30T12:40:37.176273+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -338,32 +339,34 @@
     },
     "2026-12-30": {
       "SEC_8-K": {
-        "polls": 152,
-        "entries": 15200,
-        "unmatched": 15200
+        "polls": 153,
+        "entries": 15300,
+        "unmatched": 15299,
+        "detail_checked": 1,
+        "no_rule": 1
       },
       "SEC_6-K": {
-        "polls": 152,
-        "entries": 15200,
-        "unmatched": 15048,
-        "pre_activation": 152
+        "polls": 153,
+        "entries": 15300,
+        "unmatched": 15147,
+        "pre_activation": 153
       },
       "SEC_4": {
-        "polls": 152,
-        "entries": 15200,
-        "unmatched": 15052,
+        "polls": 153,
+        "entries": 15300,
+        "unmatched": 15152,
         "repeat": 146,
         "not_purchase": 2
       },
       "nvidia-ir": {
-        "polls": 152,
-        "entries": 3040,
-        "outside_window": 3040
+        "polls": 153,
+        "entries": 3060,
+        "outside_window": 3060
       },
       "businesswire-tech": {
-        "polls": 151,
-        "entries": 5190,
-        "unmatched": 5190,
+        "polls": 152,
+        "entries": 5220,
+        "unmatched": 5220,
         "source_error": 1
       },
       "USAspending": {
@@ -450,6 +453,19 @@
       "feed": "SEC_4",
       "utc": "2026-12-30T01:20:22.491641+00:00",
       "accession": "0001628280-26-081454"
+    },
+    {
+      "id": "00f70b07e741d45f0322f65c3e64312990b9b6987f309bc76ac971a94a07fad7",
+      "ticker": "UAMY",
+      "reason": "no_rule",
+      "score": null,
+      "feed": "SEC_8-K",
+      "utc": "2026-12-30T12:40:37.176273+00:00",
+      "accession": "0001104659-26-141493",
+      "items": [
+        "7.01",
+        "9.01"
+      ]
     }
   ],
   "detail_retries": {},
