@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "kind": "signals",
-  "state_commit": "d9f182b7f39bceb76bd77ba8846c6931293ee86c",
+  "state_commit": "b60dd3a5418a3aaadab02c106ec18ed31a0945fc",
   "signals": [
     "a30525f9b802f6a6743459241a59603f7389db4264269ced3e90947c0417f454",
-    "91d1cbdabd7c8a5900547222c8ed3a0cb244d5bfa2093e965eb1ef36b252b60f"
+    "91d1cbdabd7c8a5900547222c8ed3a0cb244d5bfa2093e965eb1ef36b252b60f",
+    "31ef5d43d098e35d419f5be25252e7310d1c7d8ad5d6d6f242c6f968d2b615f0"
   ]
 }
