@@ -53,7 +53,8 @@
     "31ef5d43d098e35d419f5be25252e7310d1c7d8ad5d6d6f242c6f968d2b615f0": "2026-12-31T21:50:18.812922+00:00",
     "982c79a17dde455c7cd5aac716075af64b9feed97aa5b390f1290753c1710513": "2027-01-01T01:05:17.374612+00:00",
     "23fbf9c92e77d41b08fdecebe4cabea933722c9ec9e3b7e575d85cad667cbcf1": "2027-01-01T01:05:17.374612+00:00",
-    "391183c0c73db5a4428eb3a758fc5f786ebabb0aeed7473064f270bf58e2a49d": "2027-01-01T01:05:17.374612+00:00"
+    "391183c0c73db5a4428eb3a758fc5f786ebabb0aeed7473064f270bf58e2a49d": "2027-01-01T01:05:17.374612+00:00",
+    "5461c2505dfda2b665d201c9ca5c444f169d01c8133ca3296510bca95562c275": "2027-01-01T01:10:32.256264+00:00"
   },
   "correlations": {
     "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00",
@@ -142,37 +143,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_success_utc": "2027-01-01T01:10:32.256264+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_attempt_utc": "2027-01-01T01:10:32.256264+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_success_utc": "2027-01-01T01:10:32.256264+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_attempt_utc": "2027-01-01T01:10:32.256264+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_success_utc": "2027-01-01T01:10:32.256264+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_attempt_utc": "2027-01-01T01:10:32.256264+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_success_utc": "2027-01-01T01:10:32.256264+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_attempt_utc": "2027-01-01T01:10:32.256264+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_success_utc": "2027-01-01T01:10:32.256264+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
+      "last_attempt_utc": "2027-01-01T01:10:32.256264+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -495,31 +496,32 @@
     },
     "2027-01-01": {
       "SEC_8-K": {
-        "polls": 14,
-        "entries": 1400,
-        "unmatched": 1372,
-        "repeat": 28
+        "polls": 15,
+        "entries": 1500,
+        "unmatched": 1470,
+        "repeat": 30
       },
       "SEC_6-K": {
-        "polls": 14,
-        "entries": 1400,
-        "unmatched": 1400
+        "polls": 15,
+        "entries": 1500,
+        "unmatched": 1500
       },
       "SEC_4": {
-        "polls": 14,
-        "entries": 1400,
-        "unmatched": 1397,
-        "not_purchase": 3
+        "polls": 15,
+        "entries": 1500,
+        "unmatched": 1493,
+        "not_purchase": 4,
+        "repeat": 3
       },
       "nvidia-ir": {
-        "polls": 14,
-        "entries": 280,
-        "outside_window": 280
+        "polls": 15,
+        "entries": 300,
+        "outside_window": 300
       },
       "businesswire-tech": {
-        "polls": 14,
-        "entries": 224,
-        "unmatched": 224
+        "polls": 15,
+        "entries": 240,
+        "unmatched": 240
       },
       "USAspending": {
         "polls": 1,
@@ -777,6 +779,15 @@
       "feed": "SEC_4",
       "utc": "2027-01-01T01:05:17.374612+00:00",
       "accession": "0001193125-26-516572"
+    },
+    {
+      "id": "5461c2505dfda2b665d201c9ca5c444f169d01c8133ca3296510bca95562c275",
+      "ticker": "CLSK",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2027-01-01T01:10:32.256264+00:00",
+      "accession": "0001193125-26-516576"
     }
   ],
   "detail_retries": {},
