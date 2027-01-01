@@ -50,7 +50,10 @@
     "eb774a9ae20039dd037ab723fb75d0bbe27bf77818b7beb8a15c4f65441238b7": "2026-12-30T22:05:20.754438+00:00",
     "91d1cbdabd7c8a5900547222c8ed3a0cb244d5bfa2093e965eb1ef36b252b60f": "2026-12-30T23:05:24.866681+00:00",
     "fb76b3cdc621847b1a634c78759747d38f2baf05dc1a410f852989e9892190a3": "2026-12-31T21:10:16.053373+00:00",
-    "31ef5d43d098e35d419f5be25252e7310d1c7d8ad5d6d6f242c6f968d2b615f0": "2026-12-31T21:50:18.812922+00:00"
+    "31ef5d43d098e35d419f5be25252e7310d1c7d8ad5d6d6f242c6f968d2b615f0": "2026-12-31T21:50:18.812922+00:00",
+    "982c79a17dde455c7cd5aac716075af64b9feed97aa5b390f1290753c1710513": "2027-01-01T01:05:17.374612+00:00",
+    "23fbf9c92e77d41b08fdecebe4cabea933722c9ec9e3b7e575d85cad667cbcf1": "2027-01-01T01:05:17.374612+00:00",
+    "391183c0c73db5a4428eb3a758fc5f786ebabb0aeed7473064f270bf58e2a49d": "2027-01-01T01:05:17.374612+00:00"
   },
   "correlations": {
     "e97fb4ab71d5e4d44c87b41bd3efc3528e70b5a6eecba49f2313f5a3ba835948": "2026-12-22T13:10:19.802824+00:00",
@@ -139,37 +142,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_success_utc": "2027-01-01T01:05:17.374612+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-01T01:00:17.927748+00:00",
+      "last_attempt_utc": "2027-01-01T01:05:17.374612+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -492,30 +495,31 @@
     },
     "2027-01-01": {
       "SEC_8-K": {
-        "polls": 13,
-        "entries": 1300,
-        "unmatched": 1274,
-        "repeat": 26
+        "polls": 14,
+        "entries": 1400,
+        "unmatched": 1372,
+        "repeat": 28
       },
       "SEC_6-K": {
-        "polls": 13,
-        "entries": 1300,
-        "unmatched": 1300
+        "polls": 14,
+        "entries": 1400,
+        "unmatched": 1400
       },
       "SEC_4": {
-        "polls": 13,
-        "entries": 1300,
-        "unmatched": 1300
+        "polls": 14,
+        "entries": 1400,
+        "unmatched": 1397,
+        "not_purchase": 3
       },
       "nvidia-ir": {
-        "polls": 13,
-        "entries": 260,
-        "outside_window": 260
+        "polls": 14,
+        "entries": 280,
+        "outside_window": 280
       },
       "businesswire-tech": {
-        "polls": 13,
-        "entries": 208,
-        "unmatched": 208
+        "polls": 14,
+        "entries": 224,
+        "unmatched": 224
       },
       "USAspending": {
         "polls": 1,
@@ -746,6 +750,33 @@
       "items": [
         "5.02"
       ]
+    },
+    {
+      "id": "982c79a17dde455c7cd5aac716075af64b9feed97aa5b390f1290753c1710513",
+      "ticker": "CLSK",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2027-01-01T01:05:17.374612+00:00",
+      "accession": "0001193125-26-516575"
+    },
+    {
+      "id": "23fbf9c92e77d41b08fdecebe4cabea933722c9ec9e3b7e575d85cad667cbcf1",
+      "ticker": "CLSK",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2027-01-01T01:05:17.374612+00:00",
+      "accession": "0001193125-26-516574"
+    },
+    {
+      "id": "391183c0c73db5a4428eb3a758fc5f786ebabb0aeed7473064f270bf58e2a49d",
+      "ticker": "CLSK",
+      "reason": "not_purchase",
+      "score": null,
+      "feed": "SEC_4",
+      "utc": "2027-01-01T01:05:17.374612+00:00",
+      "accession": "0001193125-26-516572"
     }
   ],
   "detail_retries": {},
