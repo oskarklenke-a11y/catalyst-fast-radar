@@ -144,37 +144,37 @@
   "source_health": {
     "SEC_8-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_success_utc": "2027-01-02T21:10:17.893839+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_attempt_utc": "2027-01-02T21:10:17.893839+00:00",
       "last_attempt_ok": true
     },
     "SEC_6-K": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_success_utc": "2027-01-02T21:10:17.893839+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_attempt_utc": "2027-01-02T21:10:17.893839+00:00",
       "last_attempt_ok": true
     },
     "SEC_4": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_success_utc": "2027-01-02T21:10:17.893839+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_attempt_utc": "2027-01-02T21:10:17.893839+00:00",
       "last_attempt_ok": true
     },
     "nvidia-ir": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_success_utc": "2027-01-02T21:10:17.893839+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_attempt_utc": "2027-01-02T21:10:17.893839+00:00",
       "last_attempt_ok": true
     },
     "businesswire-tech": {
       "monitoring_since_utc": "2026-12-11T21:50:17.767428+00:00",
-      "last_success_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_success_utc": "2027-01-02T21:10:17.893839+00:00",
       "outage_alerted": false,
-      "last_attempt_utc": "2027-01-02T21:05:19.205761+00:00",
+      "last_attempt_utc": "2027-01-02T21:10:17.893839+00:00",
       "last_attempt_ok": true
     },
     "USAspending": {
@@ -532,33 +532,33 @@
     },
     "2027-01-02": {
       "SEC_8-K": {
-        "polls": 253,
-        "entries": 25300,
-        "unmatched": 24794,
-        "repeat": 506,
+        "polls": 254,
+        "entries": 25400,
+        "unmatched": 24892,
+        "repeat": 508,
         "source_error": 1
       },
       "SEC_6-K": {
-        "polls": 253,
-        "entries": 25300,
-        "unmatched": 25300,
+        "polls": 254,
+        "entries": 25400,
+        "unmatched": 25400,
         "source_error": 1
       },
       "SEC_4": {
-        "polls": 254,
-        "entries": 25400,
-        "unmatched": 24130,
-        "repeat": 1270
+        "polls": 255,
+        "entries": 25500,
+        "unmatched": 24225,
+        "repeat": 1275
       },
       "nvidia-ir": {
-        "polls": 254,
-        "entries": 5080,
-        "outside_window": 5080
+        "polls": 255,
+        "entries": 5100,
+        "outside_window": 5100
       },
       "businesswire-tech": {
-        "polls": 254,
-        "entries": 2302,
-        "unmatched": 2302
+        "polls": 255,
+        "entries": 2311,
+        "unmatched": 2311
       },
       "USAspending": {
         "polls": 1,
@@ -957,17 +957,17 @@
     },
     "20270102T21": {
       "first": "00:18",
-      "runs": 2,
+      "runs": 3,
       "signals": 0,
       "ok": {
-        "SEC_8-K": 2,
-        "SEC_6-K": 2,
-        "SEC_4": 2,
-        "nvidia-ir": 2,
-        "businesswire-tech": 2
+        "SEC_8-K": 3,
+        "SEC_6-K": 3,
+        "SEC_4": 3,
+        "nvidia-ir": 3,
+        "businesswire-tech": 3
       },
       "failed": {},
-      "last": "05:19"
+      "last": "10:17"
     }
   },
   "filing_audit": {
@@ -1012,7 +1012,8 @@
       "EVGO": "2027-01-02T20:50:27+00:00",
       "FATE": "2027-01-02T20:55:15+00:00",
       "FCEL": "2027-01-02T21:00:18+00:00",
-      "FLNC": "2027-01-02T21:05:19+00:00"
+      "FLNC": "2027-01-02T21:05:19+00:00",
+      "FLY": "2027-01-02T21:10:17+00:00"
     },
     "review": {
       "0001493152-26-058469": {
@@ -1049,11 +1050,18 @@
         "form": "4",
         "accepted": "2026-12-28T21:35:07+00:00",
         "found": "2027-01-02T19:50:15+00:00"
+      },
+      "0001193125-26-509366": {
+        "ticker": "FLY",
+        "cik": 1860160,
+        "form": "4",
+        "accepted": "2026-12-28T13:59:29+00:00",
+        "found": "2027-01-02T21:10:17+00:00"
       }
     },
     "failed": {},
     "status": "ok",
-    "last_ticker": "FLNC",
-    "last_checked": "2027-01-02T21:05:19+00:00"
+    "last_ticker": "FLY",
+    "last_checked": "2027-01-02T21:10:17+00:00"
   }
 }
