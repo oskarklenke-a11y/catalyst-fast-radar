@@ -67,6 +67,7 @@ class Client:
         self.opener = urllib.request.build_opener(SameHost())
         self.next_request = {}
         self.blocked = set()
+        self.deadline = time.monotonic() + 205
 
     def get(self, url, body=None, max_bytes=4_000_000):
         try:
@@ -84,15 +85,18 @@ class Client:
         host = parsed.hostname
         if parsed.scheme != "https" or not host or parsed.username or parsed.password:
             raise SourceError("invalid HTTPS endpoint")
+        if time.monotonic() > self.deadline:
+            raise SourceError("request budget reached")
         if host in self.blocked:
             raise SourceError("host suspended for this run")
         agent = "CatalystFastRadar/1.0"
-        if host == SEC:
+        if host in {SEC, "data.sec.gov"}:
             agent = os.environ.get("SEC_USER_AGENT", "").strip()
             if not re.fullmatch(r".+ [^\s@]+@[^\s@]+\.[^\s@]+", agent) or not agent.isascii():
                 raise SourceError("SEC_USER_AGENT missing or invalid")
-        time.sleep(max(0, self.next_request.get(host, 0) - time.monotonic()))
-        self.next_request[host] = time.monotonic() + 1
+        bucket = SEC if host == "data.sec.gov" else host
+        time.sleep(max(0, self.next_request.get(bucket, 0) - time.monotonic()))
+        self.next_request[bucket] = time.monotonic() + 1
         data = json.dumps(body).encode() if body is not None else None
         headers = {"User-Agent": agent, "Accept-Encoding": "identity"}
         if data is not None:

@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
+from coverage_audit import ACCESSION, record_hour, reconcile
 from sources import audit_directory, clean, Client, Event, FEEDS, SourceError, UTC, feed_events, insider_purchase, load_awards, timestamp
 
 ROOT = Path(__file__).resolve().parent
@@ -213,6 +214,26 @@ def save(path, data):
     temporary.replace(path)
 
 
+def retry_entries(retries, feed, companies, events, now, max_age):
+    """Recover dropped detail reads only from previously validated filing IDs."""
+    present = {identity(e) for e in events}
+    for key, row in list(retries.items()):
+        if key in present or row.get("feed") != feed or feed not in ("SEC_8-K", "SEC_4"):
+            continue
+        ticker, acc = row.get("ticker"), row.get("accession", "")
+        if ticker not in companies or not ACCESSION.fullmatch(acc) or digest(f"SEC:{acc}") != key:
+            continue
+        published = timestamp(row["published"])
+        if not 0 <= (now - published).total_seconds() <= 3600 * max_age:
+            continue
+        cik = int(companies[ticker]["cik"])
+        if cik != row.get("cik"):
+            continue
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{acc}-index.htm"
+        desc = " ".join("Item " + item for item in row.get("items", []))
+        yield Event("SEC", 22, acc, "", desc, url, published, kind=feed[4:])
+
+
 def scan(client, config, state, now, probe=False):
     settings = config.get("universe", {})
     audit = state.get("universe", {})
@@ -249,11 +270,18 @@ def scan(client, config, state, now, probe=False):
         for old in sorted(set(stats) | {day})[:-30]:
             stats.pop(old, None)
         rejected = state.setdefault("rejections", [])
+    form_budget = 4
     detail_budget = 3  # at most three filing pairs per run
     if not probe:
         retries = state.setdefault("detail_retries", {})
         for old in list(retries):
-            if timestamp(retries[old]["last"]) < now - dt.timedelta(hours=config["max_age_hours"]):
+            entry = retries[old]
+            if old in seen or timestamp(entry.get("published", entry["last"])) < now - dt.timedelta(hours=config["max_age_hours"]):
+                if old not in seen:
+                    rejected.append(dict(id=old, ticker=entry["ticker"], reason="detail_expired",
+                                         score=None, feed=entry.get("feed", "SEC_8-K"),
+                                         utc=now.isoformat(), accession=entry["accession"]))
+                    del rejected[:-500]
                 del retries[old]
     for name, load in feeds:
         if not probe:
@@ -286,6 +314,15 @@ def scan(client, config, state, now, probe=False):
             continue
         count("polls")
         is_first = name not in initialized
+        if not is_first and name in ("SEC_8-K", "SEC_4"):
+            recovered = list(retry_entries(retries, name, companies, events, now, config["max_age_hours"]))
+            if recovered:
+                for _ in recovered:
+                    count("detail_replayed")
+                events.extend(recovered)
+            # Oldest deferred filings get priority over a constantly rolling feed.
+            if retries:
+                events.sort(key=lambda e: retries.get(identity(e), {}).get("last", "~"))
         for event in events:
             key = identity(event)
             ticker = ticker_for(event, companies)
@@ -313,9 +350,29 @@ def scan(client, config, state, now, probe=False):
                                               event.description, re.I)))
                 if items:
                     references["items"] = items[:24]
+            def wait_for_detail(failed):
+                if not accession:
+                    return
+                tries = retries.get(key, {}).get("tries", 0) + int(failed)
+                if tries >= 3:
+                    reject("detail_unavailable")
+                    seen[key] = now.isoformat()
+                    retries.pop(key, None)
+                    return
+                retries[key] = dict(tries=tries, last=now.isoformat(), ticker=ticker, feed=name,
+                                    cik=int(companies[ticker]["cik"]), published=event.published.isoformat(),
+                                    **references)
+
             if event.kind == "4" and not is_first:
+                if not form_budget:
+                    count("detail_deferred")
+                    wait_for_detail(False)
+                    continue
+                form_budget -= 1
                 try:
-                    if not insider_purchase(client, event):
+                    purchase = insider_purchase(client, event)
+                    retries.pop(key, None)
+                    if not purchase:
                         reject("not_purchase")
                         seen[key] = now.isoformat()
                         continue
@@ -325,6 +382,7 @@ def scan(client, config, state, now, probe=False):
                         continue
                 except (SourceError, ValueError, ET.ParseError):
                     count("detail_error")
+                    wait_for_detail(True)
                     if name not in errors:
                         errors.append(name)
                     continue
@@ -333,8 +391,7 @@ def scan(client, config, state, now, probe=False):
                 if not detail_budget:
                     count("detail_deferred")
                     # Provide a reference for hourly review even if the feed rolls over.
-                    retries[key] = dict(tries=retries.get(key, {}).get("tries", 0),
-                                        last=now.isoformat(), ticker=ticker, accession=accession)
+                    wait_for_detail(False)
                     continue
                 detail_budget -= 1
                 try:
@@ -343,14 +400,7 @@ def scan(client, config, state, now, probe=False):
                     count("detail_checked")
                 except (SourceError, ValueError, AssertionError):
                     count("detail_error")
-                    tries = retries.get(key, {}).get("tries", 0) + 1
-                    if tries < 3:
-                        retries[key] = dict(tries=tries, last=now.isoformat(),
-                                            ticker=ticker, accession=accession)
-                        continue
-                    reject("detail_unavailable")
-                    seen[key] = now.isoformat()
-                    retries.pop(key, None)
+                    wait_for_detail(True)
                     continue
                 retries.pop(key, None)
             seen[key] = now.isoformat()
@@ -578,6 +628,13 @@ def main():
     if not args.probe:
         audit_directory(client, config, state, now)
         review_index(client, config, state, now)
+        record_hour(state, now, results)
+        try:
+            reconcile(client, config, state, now, lambda a: digest(f"SEC:{a}"))
+        except Exception as exc:
+            # An optional diagnostic must not swallow a qualified live result.
+            state.setdefault("filing_audit", {}).update(status="error", error_utc=now.isoformat())
+            print("Filing audit failed:", type(exc).__name__)
         save(args.state, state)
         save(ROOT / "new_signals.json", results)
         for signal in results:
